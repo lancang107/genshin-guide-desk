@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1f2927" />
-    <title>原石筹备 | 原神 7.0</title>
+    <title>原石筹备 | 原神</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -28,11 +28,11 @@
         <div class="hero-inner">
           <div class="hero-copy">
             <p class="eyebrow">CURRENT PREPARATION WINDOW</p>
-            <h1>把有限的游戏时间，换成更确定的抽卡准备。</h1>
-            <p class="hero-lede">按卡池剩余时间、任务耗时和信息可信度整理一份能真正执行的清单。一次性资源会逐步从“整片地图”拆成值得先做的任务批次。</p>
+            <h1 id="hero-title">把有限的游戏时间，换成更确定的抽卡准备。</h1>
+            <p class="hero-lede" id="hero-description">按卡池剩余时间、任务耗时和信息可信度整理你的攒抽清单。</p>
           </div>
           <div class="window-panel">
-            <div class="panel-label">上半卡池结束</div>
+            <div class="panel-label" id="window-label">上半卡池结束</div>
             <div id="countdown" class="countdown">--天 --小时</div>
             <div id="phase-window" class="muted">--</div>
             <div class="progress-track"><span id="window-progress"></span></div>
@@ -48,7 +48,7 @@
               <p class="eyebrow">YOUR ROUTE</p>
               <h2>选择攻略套餐</h2>
             </div>
-            <span class="version-chip" id="sidebar-version">7.0</span>
+            <span class="version-chip" id="sidebar-version">--</span>
           </div>
           <div id="package-list" class="package-list" aria-label="攻略套餐列表"></div>
           <div class="sidebar-note">

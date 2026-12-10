@@ -1,0 +1,196 @@
+{
+  "character": {
+    "name": "达妮卡",
+    "rarity": 5,
+    "element": "electro",
+    "weaponType": "claymore"
+  },
+  "ascension": {
+    "localSpecialty": {
+      "name": "植绒草",
+      "totalNeeded": 168,
+      "locations": [
+        "至冬 · 霜殛寒峰"
+      ],
+      "growthTime": 48
+    },
+    "normalBoss": {
+      "name": "嵌合海盘兽（7.3）",
+      "drop": "破损的燧石",
+      "totalNeeded": 46,
+      "resinCost": 40
+    },
+    "elementalStone": {
+      "series": "最胜紫晶",
+      "totalNeeded": 25,
+      "source": "boss"
+    },
+    "commonEnemy": {
+      "name": "幻造萤屑 / 幻造裂晶 / 幻造晶鳞石",
+      "totalNeeded": 84
+    }
+  },
+  "talents": [
+    {
+      "talentName": "normal-attack",
+      "book": {
+        "name": "荣光",
+        "totalNeeded": 62,
+        "availableDays": [
+          "wed",
+          "sat",
+          "sun"
+        ],
+        "domainName": "荒坠的圣迹",
+        "resinCost": 20
+      },
+      "weeklyBoss": {
+        "name": "多托雷（万有涅槃缚境）",
+        "drop": "扭曲的枯枝",
+        "totalNeeded": 6,
+        "resinCost": 60
+      },
+      "commonEnemy": {
+        "name": "幻造萤屑 / 幻造裂晶 / 幻造晶鳞石",
+        "totalNeeded": 59
+      }
+    },
+    {
+      "talentName": "elemental-skill",
+      "book": {
+        "name": "荣光",
+        "totalNeeded": 62,
+        "availableDays": [
+          "wed",
+          "sat",
+          "sun"
+        ],
+        "domainName": "荒坠的圣迹",
+        "resinCost": 20
+      },
+      "weeklyBoss": {
+        "name": "多托雷（万有涅槃缚境）",
+        "drop": "扭曲的枯枝",
+        "totalNeeded": 6,
+        "resinCost": 60
+      },
+      "commonEnemy": {
+        "name": "幻造萤屑 / 幻造裂晶 / 幻造晶鳞石",
+        "totalNeeded": 59
+      }
+    },
+    {
+      "talentName": "elemental-burst",
+      "book": {
+        "name": "荣光",
+        "totalNeeded": 62,
+        "availableDays": [
+          "wed",
+          "sat",
+          "sun"
+        ],
+        "domainName": "荒坠的圣迹",
+        "resinCost": 20
+      },
+      "weeklyBoss": {
+        "name": "多托雷（万有涅槃缚境）",
+        "drop": "扭曲的枯枝",
+        "totalNeeded": 6,
+        "resinCost": 60
+      },
+      "commonEnemy": {
+        "name": "幻造萤屑 / 幻造裂晶 / 幻造晶鳞石",
+        "totalNeeded": 59
+      }
+    }
+  ],
+  "weapon": {
+    "name": "春潮",
+    "rarity": 5,
+    "ascension": {
+      "domainMaterial": {
+        "name": "苍星军势",
+        "totalNeeded": 39,
+        "availableDays": [
+          "mon",
+          "thu",
+          "sun"
+        ],
+        "domainName": "妄念的创痕",
+        "resinCost": 20
+      },
+      "commonEnemy": {
+        "name": "嵌合种系列",
+        "totalNeeded": 65
+      }
+    }
+  },
+  "misc": {
+    "expBooks": {
+      "totalNeeded": 419,
+      "resinCost": 20
+    },
+    "mora": {
+      "totalNeeded": 2092600,
+      "resinCost": 20
+    },
+    "artifactDomain": {
+      "name": "7.3 新圣遗物内容",
+      "set": "等实装后按配队和玩法选择"
+    }
+  },
+  "preparation": {
+    "steps": [
+      {
+        "title": "现在可刷 · 角色突破",
+        "description": "到霜殛寒峰采植绒草 ×168。最胜紫晶各档 1 / 9 / 9 / 6，晶石妖精的幻造掉落三档 18 / 30 / 36。"
+      },
+      {
+        "title": "现在可刷 · 天赋和周本",
+        "description": "周三、六、日刷「荣光」。三个天赋升 10 级需 9 / 63 / 114，幻造掉落三档额外 18 / 66 / 93，多托雷掉的扭曲的枯枝 ×18。"
+      },
+      {
+        "title": "开服后 · 世界首领",
+        "description": "嵌合海盘兽预计 7.3 开放，再刷破损的燧石 ×46。确切掉落和位置以开服后游戏内为准。"
+      },
+      {
+        "title": "计划抽春潮时",
+        "description": "专武 1–90 级：苍星军势 5 / 14 / 14 / 6（妄念的创痕周一、四、日），沉积残片 23 / 27 / 41，嵌合种 15 / 23 / 27。嵌合材料也用于女皇，先留角色用量。"
+      },
+      {
+        "title": "经验书与摩拉",
+        "description": "每位升到 90 级约需 209 万摩拉和 419 本大英雄的经验（可用低级经验书补尾数）。三天赋各升 10 级额外约需 496 万摩拉和 3 个智识之冕。"
+      }
+    ]
+  },
+  "verification": {
+    "checkedAt": "2026-12-10",
+    "sources": [
+      {
+        "title": "达妮卡官方技能展示",
+        "url": "https://genshin.hoyoverse.com/en/news/detail/167656",
+        "kind": "official"
+      },
+      {
+        "title": "BWIKI · 达妮卡角色与突破材料",
+        "url": "https://wiki.biligame.com/ys/达妮卡",
+        "kind": "community"
+      },
+      {
+        "title": "达妮卡天赋与首领材料交叉核对",
+        "url": "https://www.enjoygm.com/zh-TW/blog/genshin-impact/danica-materials",
+        "kind": "community"
+      },
+      {
+        "title": "祈鸢ya · 植绒草与幻造材料路线",
+        "url": "https://www.miyoushe.com/bh2/article/80088985",
+        "kind": "miyoushe"
+      },
+      {
+        "title": "7.3 官方新武器说明",
+        "url": "https://www.hoyolab.com/article/47722989",
+        "kind": "official"
+      }
+    ]
+  }
+}

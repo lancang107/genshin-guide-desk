@@ -86,6 +86,28 @@
         "note": { "type": "string" }
       }
     },
+    "availability": {
+      "type": "object",
+      "description": "国服时区。只有具体截止时刻已经核验时才使用 endsAt，只有日期时使用 endsOn。",
+      "properties": {
+        "startsOn": { "type": "string", "format": "date" },
+        "startsAt": { "type": "string", "format": "date-time" },
+        "endsOn": { "type": "string", "format": "date" },
+        "endsAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": ["title", "url"],
+      "properties": {
+        "title": { "type": "string" },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "rewardLabel": {
+      "type": "string",
+      "description": "说明按日、按进度发放或暂无可纳入当前计划的定额奖励。"
+    },
     "isOneTime": {
       "type": "boolean",
       "description": "true if this source can only be claimed once per account"

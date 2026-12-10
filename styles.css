@@ -252,6 +252,9 @@ h2 { margin-bottom: 5px; font-size: 24px; line-height: 1.25; letter-spacing: 0; 
 .profile-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #cfe0d7; }
 .profile-field { min-width: 0; }
 .profile-field.full, .profile-foot { grid-column: 1 / -1; }
+.character-goal { margin-top: 14px; }
+.character-goal p { margin: 7px 0 0; }
+.task-detail { margin: 7px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.55; }
 .profile-field label { display: block; margin-bottom: 7px; color: var(--ink-soft); font-size: 11px; }
 .profile-field input { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #b9cec3; border-radius: 4px; outline: 0; background: #fff; color: var(--ink); font-size: 13px; }
 .profile-field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(45, 111, 99, .12); }
@@ -280,6 +283,7 @@ h2 { margin-bottom: 5px; font-size: 24px; line-height: 1.25; letter-spacing: 0; 
 .material-cell small { display: block; margin-bottom: 6px; color: var(--ink-soft); font-size: 10px; }
 .material-cell strong { display: block; font-size: 14px; line-height: 1.4; }
 .material-week-panel { margin-top: 18px; }
+.material-preparation { margin: 14px 0; }
 .week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
 .day-column { min-width: 0; overflow: visible; }
 .day-header { display: grid; grid-template-columns: 24px minmax(0, 1fr) max-content; align-items: center; gap: 6px; min-height: 38px; margin-bottom: 8px; padding: 8px 9px; border: 1px solid #d7e0d8; border-radius: 5px; background: #eef2ed; }

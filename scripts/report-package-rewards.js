@@ -22,8 +22,11 @@ function add(target, rewards) {
   for (const key of Object.keys(target)) target[key] += rewards[key] || 0;
 }
 
-function bucketFor(task, source) {
-  if (task.availabilityStatus === "expired") return "expired";
+function bucketFor(task, source, snapshotDate) {
+  const { startsOn, startsAt, endsOn, endsAt } = source.availability || {};
+  const snapshotTime = Date.parse(`${snapshotDate}T00:00:00+08:00`);
+  if (task.availabilityStatus === "expired" || (endsAt && snapshotTime >= Date.parse(endsAt)) || (endsOn && snapshotDate > endsOn)) return "expired";
+  if ((startsAt && snapshotTime < Date.parse(startsAt)) || (startsOn && snapshotDate < startsOn)) return "upcoming";
   if (task.availabilityStatus === "conditional") return "conditional";
   if (task.availabilityStatus === "unconfirmed") return "unconfirmed";
   if (source.verification?.status === "pending") return "unconfirmed";
@@ -38,13 +41,14 @@ for (const filename of fs.readdirSync(path.join(versionDir, "packages")).filter(
     estimated: emptyRewards(),
     conditional: emptyRewards(),
     unconfirmed: emptyRewards(),
+    upcoming: emptyRewards(),
     expired: emptyRewards()
   };
 
   for (const task of pkg.resourcePool) {
     const source = sources.get(task.sourceId);
     if (!source?.rewards) continue;
-    add(totals[bucketFor(task, source)], source.rewards);
+    add(totals[bucketFor(task, source, pkg.planWindow?.calculatedAt)], source.rewards);
   }
 
   console.log(`\n${pkg.title}`);

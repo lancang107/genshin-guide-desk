@@ -80,10 +80,43 @@
           },
           "startDate": { "type": "string", "format": "date" },
           "endDate": { "type": "string", "format": "date" },
+          "endsAt": { "type": "string", "format": "date-time", "description": "Official end time with the server UTC offset, when announced" },
           "durationDays": {
             "type": "integer",
             "description": "Banner duration in days (typically ~21)"
           }
+        }
+      }
+    },
+    "preparation": {
+      "type": "object",
+      "required": ["previousVersion", "previousBanner", "previousPhaseEndsAt", "title", "description"],
+      "properties": {
+        "previousVersion": { "type": "string" },
+        "previousBanner": { "type": "string" },
+        "previousPhaseEndsAt": { "type": "string", "format": "date-time" },
+        "carryCatalogFrom": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "notes"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": {
+            "type": "object",
+            "required": ["title", "url", "kind"],
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string", "format": "uri" },
+              "kind": { "type": "string" }
+            }
+          },
+          "notes": { "type": "string" }
         }
       }
     },

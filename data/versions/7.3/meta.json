@@ -1,0 +1,147 @@
+{
+  "version": "7.3",
+  "phaseCount": 2,
+  "startDate": "2026-12-16",
+  "endDate": "2027-01-26",
+  "phases": [
+    {
+      "phase": 1,
+      "bannerName": "上半 · 安娜丝塔夏与达妮卡",
+      "characters": [
+        {
+          "name": "安娜丝塔夏",
+          "rarity": 5,
+          "element": "cryo",
+          "weaponType": "bow",
+          "type": "limited"
+        },
+        {
+          "name": "达妮卡",
+          "rarity": 5,
+          "element": "electro",
+          "weaponType": "claymore",
+          "type": "limited"
+        }
+      ],
+      "weaponBanner": [
+        {
+          "name": "银昼",
+          "rarity": 5
+        },
+        {
+          "name": "春潮",
+          "rarity": 5
+        }
+      ],
+      "startDate": "2026-12-16",
+      "endDate": "2027-01-05",
+      "durationDays": 20
+    },
+    {
+      "phase": 2,
+      "bannerName": "下半 · 尼可与法尔伽",
+      "characters": [
+        {
+          "name": "尼可",
+          "rarity": 5,
+          "element": "pyro",
+          "weaponType": "catalyst",
+          "type": "limited"
+        },
+        {
+          "name": "法尔伽",
+          "rarity": 5,
+          "element": "anemo",
+          "weaponType": "claymore",
+          "type": "limited"
+        }
+      ],
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-26",
+      "durationDays": 21
+    }
+  ],
+  "preparation": {
+    "previousVersion": "7.2",
+    "previousPhaseEndsAt": "2026-12-15T14:59:00+08:00",
+    "previousBanner": "兹白、莉奈娅",
+    "carryCatalogFrom": "7.0",
+    "title": "7.3 备战 · 冰之女皇与达妮卡",
+    "description": "先收完 7.2 限时原石。12 月 16 日更新后，「她所眷爱的世界」上半同步迎来冰弓安娜丝塔夏与雷系双手剑达妮卡。"
+  },
+  "notes": "12 月 16 日更新后开池已官宣。1 月 5 日及 1 月 26 日用作前瞻规划日期，国服开关池时刻和四星陪跑以正式祈愿公告为准。",
+  "evidence": [
+    {
+      "id": "version-72",
+      "source": {
+        "title": "7.2 官方更新说明",
+        "url": "https://genshin.hoyoverse.com/en/news/detail/167187",
+        "kind": "official"
+      },
+      "notes": "7.2「坏灭肇始之时」11 月 4 日上线，开放新基捷城、如翼之峰和第七章第五、六幕。"
+    },
+    {
+      "id": "wish-72",
+      "source": {
+        "title": "7.2 第二期祈愿公告",
+        "url": "https://www.hoyolab.com/article/47494924",
+        "kind": "official"
+      },
+      "notes": "兹白、莉奈娅同在 7.2 下半，国服祈愿于 12 月 15 日 14:59 截止。"
+    },
+    {
+      "id": "preview-73",
+      "source": {
+        "title": "7.3 前瞻特别节目回顾",
+        "url": "https://www.miyoushe.com/zzz/article/79996035",
+        "kind": "official"
+      },
+      "notes": "7.3「她所眷爱的世界」于 12 月 16 日上线。前瞻兑换码已于 12 月 7 日 12:00 失效。"
+    },
+    {
+      "id": "wish-73",
+      "source": {
+        "title": "HoYoverse 7.3 新闻稿",
+        "url": "https://www.gamespress.com/Genshin-Impact-Version-73-No-Turning-Back-as-Teyvats-Final-Battle-Begi",
+        "kind": "official"
+      },
+      "notes": "上半安娜丝塔夏与达妮卡首发，下半尼可与法尔伽复刻。"
+    },
+    {
+      "id": "calendar-73",
+      "source": {
+        "title": "7.3 官方活动日历",
+        "url": "https://www.hoyolab.com/article/47665080",
+        "kind": "official"
+      },
+      "notes": "活动日期与全程奖池用于规划，细则和逐日解锁进度以游戏内为准。"
+    },
+    {
+      "id": "phase-dates-73",
+      "source": {
+        "title": "前瞻日历及换池日期整理",
+        "url": "https://hoyobuild.com/en/genshin/news/version-7-3-special-program-recap",
+        "kind": "community"
+      },
+      "notes": "按 1 月 5 日预计换池日做备战，正式祈愿公告公布后更新截止时刻。"
+    },
+    {
+      "id": "weapon-73",
+      "source": {
+        "title": "7.3 官方新武器说明",
+        "url": "https://www.hoyolab.com/article/47722989",
+        "kind": "official"
+      },
+      "notes": "上半新五星武器为银昼、春潮。12 月 31 日起的大活动可获取炎烈狮牙及精炼材料。"
+    },
+    {
+      "id": "shared-pity",
+      "source": {
+        "title": "角色活动祈愿保底规则",
+        "url": "https://genshin.hoyoverse.com/m/en/news/detail/17072",
+        "kind": "official"
+      },
+      "notes": "两个角色活动祈愿共享垫数和大保底状态。"
+    }
+  ]
+}

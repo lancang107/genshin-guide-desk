@@ -1,0 +1,335 @@
+{
+  "id": "returning-max-7.3",
+  "version": "7.3",
+  "audience": "returning",
+  "goalTier": "max",
+  "bannerPhase": 1,
+  "targetPrimogems": 50000,
+  "goal": {
+    "mode": "maximize",
+    "banner": "limited-character",
+    "defaultRequiredWishes": 0,
+    "note": "按实际游戏进度领取未完成的奖励。"
+  },
+  "rankingStrategy": {
+    "sortOrder": [
+      "availability",
+      "deadline",
+      "confidence",
+      "reward-per-minute",
+      "exploration",
+      "priority"
+    ],
+    "priorityWeights": {
+      "must-do": 290,
+      "recommended": 210,
+      "optional": 110
+    },
+    "defaultDailyMinutes": 90,
+    "maxRecommendations": 7,
+    "note": "在不漏掉限时内容的前提下，逐步展开探索、任务和成就。"
+  },
+  "title": "回坑玩家 · 多攒原石",
+  "summary": "先核对未领的 7.2 限时奖励，接着补养成和 7.3 上半活动。有空再扩展到探索和周期挑战。",
+  "planWindow": {
+    "calculatedAt": "2026-12-10",
+    "bannerEndsAt": "2027-01-05",
+    "remainingDays": 26,
+    "note": "1 月 5 日为预计换池日期。开池和关池时刻以正式祈愿公告为准。"
+  },
+  "resourcePool": [
+    {
+      "sourceId": "long-night-web",
+      "priority": "must-do",
+      "status": "pending",
+      "note": "从官方公告进入活动，注意国服账号和角色绑定。"
+    },
+    {
+      "sourceId": "myriad-melodies-72",
+      "priority": "must-do",
+      "status": "pending"
+    },
+    {
+      "sourceId": "archon-bonus-72",
+      "priority": "must-do",
+      "status": "pending",
+      "availabilityStatus": "conditional",
+      "note": "已过第四幕就优先推完并领限时奖励。"
+    },
+    {
+      "sourceId": "global-defense-72",
+      "priority": "must-do",
+      "status": "pending",
+      "availabilityStatus": "conditional",
+      "note": "先完成主线前置，当期还有四星自选。"
+    },
+    {
+      "sourceId": "daily-commission",
+      "priority": "must-do",
+      "status": "pending",
+      "note": "每日重复，勾选表示本计划内已结算完需要补的委托。"
+    },
+    {
+      "sourceId": "stygian-72",
+      "priority": "recommended",
+      "status": "pending",
+      "availabilityStatus": "conditional",
+      "note": "截止时间为 12 月 15 日凌晨，计划挑战的话在 14 日完成。"
+    },
+    {
+      "sourceId": "crystalline-forest-72",
+      "priority": "must-do",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "ley-line-overflow-72",
+      "priority": "recommended",
+      "status": "pending"
+    },
+    {
+      "sourceId": "stardust-dec",
+      "priority": "recommended",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "stardust-jan",
+      "priority": "recommended",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "starglitter-exchange",
+      "priority": "optional",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "spiral-abyss-72",
+      "priority": "recommended",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "theater-dec",
+      "priority": "optional",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "preview-codes-73",
+      "priority": "optional",
+      "status": "pending"
+    },
+    {
+      "sourceId": "maintenance-73",
+      "priority": "must-do",
+      "status": "pending"
+    },
+    {
+      "sourceId": "trial-73",
+      "priority": "recommended",
+      "status": "pending"
+    },
+    {
+      "sourceId": "archon-bonus-73",
+      "priority": "recommended",
+      "status": "pending"
+    },
+    {
+      "sourceId": "winter-web-73",
+      "priority": "recommended",
+      "status": "pending"
+    },
+    {
+      "sourceId": "divergence-73",
+      "priority": "recommended",
+      "status": "pending"
+    },
+    {
+      "sourceId": "stygian-73",
+      "priority": "optional",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "wind-flower-73",
+      "priority": "recommended",
+      "status": "pending"
+    }
+  ],
+  "materialPlan": {
+    "characterIds": [
+      "anastasya",
+      "danica"
+    ],
+    "weeklySchedule": [
+      {
+        "day": "mon",
+        "activities": [
+          {
+            "type": "talent-domain",
+            "target": "慈爱 · 荒坠的圣迹",
+            "resin": 20,
+            "note": "安娜丝塔夏"
+          },
+          {
+            "type": "weekly-boss",
+            "target": "多托雷",
+            "resin": 30,
+            "note": "达妮卡 · 本周前 3 次折扣名额内"
+          },
+          {
+            "type": "weapon-domain",
+            "target": "苍星军势",
+            "resin": 20,
+            "note": "春潮"
+          }
+        ]
+      },
+      {
+        "day": "tue",
+        "activities": [
+          {
+            "type": "normal-boss",
+            "target": "浪涛锚定者",
+            "resin": 40,
+            "note": "安娜丝塔夏"
+          },
+          {
+            "type": "exploration",
+            "target": "妖精绿艾与植绒草",
+            "resin": 0,
+            "note": "采集后约 48 小时刷新"
+          }
+        ]
+      },
+      {
+        "day": "wed",
+        "activities": [
+          {
+            "type": "talent-domain",
+            "target": "荣光 · 荒坠的圣迹",
+            "resin": 20,
+            "note": "达妮卡"
+          },
+          {
+            "type": "weapon-domain",
+            "target": "凛雪帝皇",
+            "resin": 20,
+            "note": "银昼"
+          }
+        ]
+      },
+      {
+        "day": "thu",
+        "activities": [
+          {
+            "type": "talent-domain",
+            "target": "慈爱 · 荒坠的圣迹",
+            "resin": 20,
+            "note": "安娜丝塔夏"
+          },
+          {
+            "type": "weapon-domain",
+            "target": "苍星军势",
+            "resin": 20,
+            "note": "春潮"
+          }
+        ]
+      },
+      {
+        "day": "fri",
+        "activities": [
+          {
+            "type": "normal-boss",
+            "target": "浪涛锚定者",
+            "resin": 40,
+            "note": "安娜丝塔夏"
+          },
+          {
+            "type": "exploration",
+            "target": "嵌合种与幻造材料",
+            "resin": 0,
+            "note": "沿途追踪精英怪和晶石妖精"
+          }
+        ]
+      },
+      {
+        "day": "sat",
+        "activities": [
+          {
+            "type": "talent-domain",
+            "target": "荣光 · 荒坠的圣迹",
+            "resin": 20,
+            "note": "达妮卡"
+          },
+          {
+            "type": "weapon-domain",
+            "target": "凛雪帝皇",
+            "resin": 20,
+            "note": "银昼"
+          }
+        ]
+      },
+      {
+        "day": "sun",
+        "activities": [
+          {
+            "type": "talent-domain",
+            "target": "慈爱 · 荒坠的圣迹",
+            "resin": 20,
+            "note": "安娜丝塔夏"
+          },
+          {
+            "type": "talent-domain",
+            "target": "荣光 · 荒坠的圣迹",
+            "resin": 20,
+            "note": "达妮卡"
+          },
+          {
+            "type": "ley-line-mora",
+            "target": "地脉 · 缺摩拉或经验书时补",
+            "resin": 20,
+            "note": "地脉移涌至 12 月 14 日 03:59"
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "dayRange": "现在–12 月 15 日",
+      "focus": "领限时原石，补第六幕",
+      "taskIds": [
+        "long-night-web",
+        "myriad-melodies-72",
+        "archon-bonus-72",
+        "global-defense-72"
+      ],
+      "notes": "主线和千音雅集 12 月 15 日 14:59 截止。「长夜」到当日 23:59。地脉双倍更早，于 12 月 14 日 03:59 结束。"
+    },
+    {
+      "dayRange": "12 月 16 日更新后",
+      "focus": "试用双角色，按共享保底抽取",
+      "taskIds": [
+        "maintenance-73",
+        "trial-73",
+        "archon-bonus-73"
+      ],
+      "notes": "两位都是上半限定五星。只计划一位时进对应角色池。抽到第一位后，按剩余库存和新的保底状态重算下一位。"
+    },
+    {
+      "dayRange": "12 月 18 日起",
+      "focus": "接上版本活动和探索",
+      "taskIds": [
+        "divergence-73",
+        "crystalline-forest-72",
+        "wind-flower-73",
+        "stardust-jan"
+      ],
+      "notes": "1 月商店刷新后再核对星尘库存。12 月 31 日开始的大活动分段开放，换池前尽早领已解锁奖励。"
+    }
+  ]
+}

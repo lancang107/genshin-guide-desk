@@ -4,7 +4,9 @@
 
 > 线上地址：<https://genshin-strategy.netlify.app/>
 >
-> 当前版本：7.0
+> 备战版本：7.3「她所眷爱的世界」 · 2026 年 12 月 16 日更新后开启上半祈愿
+>
+> 收尾版本：7.2「坏灭肇始之时」 · 数据核对于 2026 年 12 月 10 日
 >
 > 状态：MVP，持续维护
 
@@ -39,7 +41,7 @@
 
 - <https://genshin-strategy.netlify.app/>
 
-线上地址会随版本更新，当前是 7.0。每次数据更新后推送到 GitHub，由 Netlify 自动发布新版本。
+线上站点由 Netlify 随 GitHub 更新发布。本地工作台已更新为 [7.2 收尾与 7.3 备战](docs/7.3-content-status.md)。
 
 ### 本地运行
 
@@ -79,7 +81,7 @@ npm run validate
 app.js / index.html / styles.css     # 纯前端页面
 data/                                # 所有数据
   creators.json                      # 优质 UP 主池
-  current.json                       # 当前版本指针
+  current.json                       # 当前工作台的数据版本
   versions/{version}/                # 版本当期资源
   catalog/                           # 跨版本一次性资源目录
   schema/                            # JSON 数据结构

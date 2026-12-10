@@ -1,5 +1,5 @@
 {
-  "version": "7.0",
-  "updatedAt": "2026-08-14",
-  "note": "Points to the active version. Update this file when a new version goes live."
+  "version": "7.3",
+  "updatedAt": "2026-12-10",
+  "note": "工作台数据版本。7.2 运行期间已开放 7.3 备战，现行游戏版本与开池日见 7.3 meta.json。"
 }

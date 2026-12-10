@@ -71,7 +71,7 @@ function taskCompleted(task) {
 }
 
 function defaultProfile() {
-  return { primogems: "", intertwinedFates: "", pity: "unknown", pityExact: "", guarantee: "unknown", dailyMinutes: "default" };
+  return { primogems: "", intertwinedFates: "", pity: "unknown", pityExact: "", guarantee: "unknown", dailyMinutes: "default", characterGoal: "" };
 }
 
 function loadProfile() {
@@ -84,23 +84,33 @@ function saveProfile() {
 
 function loadProgress() {
   const key = `genshin-guide-progress:${state.version}:${state.packageId}`;
-  try { state.progress = JSON.parse(localStorage.getItem(key) || "{}"); } catch { state.progress = {}; }
+  state.progress = readPackageProgress(state.packageId);
   try { state.guideProgress = JSON.parse(localStorage.getItem(`${key}:guides`) || "{}") || {}; } catch { state.guideProgress = {}; }
-  let migrated = false;
-  (activePackage()?.resourcePool || []).forEach((task) => {
-    const ids = resourceIdsForTask(task);
-    if (ids.length && state.progress[task.sourceId]) {
-      ids.forEach((id) => { state.progress[id] = true; });
-      delete state.progress[task.sourceId];
-      migrated = true;
-    }
-  });
-  if (migrated) saveProgress();
 }
 
 function readPackageProgress(packageId) {
+  const key = `genshin-guide-progress:${state.version}:${packageId}`;
+  const raw = localStorage.getItem(key);
   let progress;
-  try { progress = JSON.parse(localStorage.getItem(`genshin-guide-progress:${state.version}:${packageId}`) || "{}"); } catch { progress = {}; }
+  try { progress = JSON.parse(raw || "{}") || {}; } catch { progress = {}; }
+  const previous = state.meta.preparation?.carryCatalogFrom;
+  if (raw === null && previous && state.catalog.length) {
+    const previousId = `${packageId.slice(0, -state.version.length)}${previous}`;
+    const previousKey = `genshin-guide-progress:${previous}:${previousId}`;
+    try {
+      const prior = JSON.parse(localStorage.getItem(previousKey) || "{}") || {};
+      const permanentIds = new Set(state.catalog.filter((item) => prior[item.id]).map((item) => item.id));
+      for (const [sourceId, ids] of state.sourceResources) {
+        if (prior[sourceId]) ids.forEach((id) => permanentIds.add(id));
+      }
+      progress = Object.fromEntries([...permanentIds].map((id) => [id, true]));
+      const previousGuides = localStorage.getItem(`${previousKey}:guides`);
+      if (previousGuides) localStorage.setItem(`${key}:guides`, previousGuides);
+      localStorage.setItem(key, JSON.stringify(progress));
+    } catch (error) {
+      console.warn("旧版资源进度读取失败", error);
+    }
+  }
   const pkg = state.packages.find((item) => item.id === packageId);
   let migrated = false;
   (pkg?.resourcePool || []).forEach((task) => {
@@ -111,7 +121,7 @@ function readPackageProgress(packageId) {
       migrated = true;
     }
   });
-  if (migrated) localStorage.setItem(`genshin-guide-progress:${state.version}:${packageId}`, JSON.stringify(progress));
+  if (migrated) localStorage.setItem(key, JSON.stringify(progress));
   return progress;
 }
 
@@ -135,11 +145,19 @@ function rewardText(rewards) {
 }
 
 function sourceRewardText(source) {
-  return source?.id === "starglitter-exchange" ? "无上限" : rewardText(source?.rewards);
+  return source?.rewardLabel || (source?.id === "starglitter-exchange" ? "无上限" : rewardText(source?.rewards));
+}
+
+function cnDate(now = Date.now()) {
+  return new Date(now + 8 * 3600000).toISOString().slice(0, 10);
 }
 
 function taskBucket(task, source) {
-  if (task.availabilityStatus === "expired") return "expired";
+  const { startsOn, startsAt, endsOn, endsAt } = source?.availability || {};
+  const now = Date.now();
+  const today = cnDate(now);
+  if (task.availabilityStatus === "expired" || (endsAt && now >= Date.parse(endsAt)) || (endsOn && today > endsOn)) return "expired";
+  if ((startsAt && now < Date.parse(startsAt)) || (startsOn && today < startsOn)) return "upcoming";
   if (task.availabilityStatus === "conditional") return "conditional";
   if (task.availabilityStatus === "unconfirmed") return "pending";
   return source?.verification?.status || "pending";
@@ -149,6 +167,7 @@ function rewardTotals(pkg) {
   const totals = { confirmed: emptyRewards(), estimated: emptyRewards(), conditional: emptyRewards(), pending: emptyRewards(), expired: emptyRewards() };
   const sources = sourceMap();
   pool(pkg).forEach((task) => {
+    if (state.meta.preparation && taskCompleted(task)) return;
     const source = sources.get(task.sourceId);
     const bucket = taskBucket(task, source);
     if (!source?.rewards || !totals[bucket]) return;
@@ -169,9 +188,13 @@ function progressStats(pkg, progress = state.progress) {
   return { done, total: keys.length, percent: keys.length ? Math.round((done / keys.length) * 100) : 0 };
 }
 
+function ownedCurrency(field) {
+  return Math.max(0, Math.floor(Number(state.profile[field])) || 0);
+}
+
 function ownedWishes() {
-  const primogems = Math.max(0, Number(state.profile.primogems) || 0);
-  const fates = Math.max(0, Number(state.profile.intertwinedFates) || 0);
+  const primogems = ownedCurrency("primogems");
+  const fates = ownedCurrency("intertwinedFates");
   return Math.floor(primogems / 160) + fates;
 }
 
@@ -187,14 +210,25 @@ function pityFloor() {
   return ({ unknown: 0, "0-30": 0, "31-60": 31, "60-plus": 61 }[state.profile.pity] || 0);
 }
 
+function characterGoalOptions(pkg) {
+  if (!state.meta.preparation || pkg.goal.mode !== "fixed-wishes") return [];
+  return [
+    ...pkg.materialPlan.characterIds.map((id) => ({ id, label: state.characters[id].character.name })),
+    { id: "both", label: "两位各抽一只" }
+  ];
+}
+
 function targetState(pkg) {
   if (pkg.goal.mode === "maximize") {
     return { type: "maximize", targetWishes: null, owned: ownedWishes(), gap: null, label: "持续积攒" };
   }
   const currentPity = pityFloor();
   const base = state.profile.guarantee === "guaranteed" ? 90 : pkg.goal.defaultRequiredWishes;
-  const targetWishes = Math.max(0, base - currentPity);
-  return { type: "fixed", targetWishes, owned: ownedWishes(), gap: Math.max(0, targetWishes - ownedWishes()), label: `${targetWishes} 抽目标` };
+  const options = characterGoalOptions(pkg);
+  const characterGoal = options.find((option) => option.id === state.profile.characterGoal) || options[0];
+  const targetWishes = Math.max(0, base - currentPity) + (characterGoal?.id === "both" ? pkg.goal.defaultRequiredWishes : 0);
+  const owned = ownedWishes();
+  return { type: "fixed", targetWishes, owned, gap: Math.max(0, targetWishes - owned), characterGoal };
 }
 
 function strategyDailyLimit(pkg) {
@@ -208,13 +242,14 @@ function strategyDailyLimit(pkg) {
 
 function priorityScore(task, source, pkg) {
   const bucket = taskBucket(task, source);
-  if (bucket === "expired" || taskCompleted(task)) return -Infinity;
+  if (bucket === "expired" || bucket === "upcoming" || taskCompleted(task)) return -Infinity;
   const confidence = { confirmed: 180, estimated: 85, pending: 20, conditional: 30 }[bucket] || 0;
   const priority = pkg.rankingStrategy.priorityWeights[task.priority] || 0;
   const rewards = source?.rewards || emptyRewards();
   const rewardValue = rewards.primogems + rewards.intertwinedFates * 160;
   const efficiency = Math.min(130, Math.round((rewardValue / Math.max(source?.estimatedMinutes || 20, 20)) * 6));
-  const deadline = source?.category === "limited-time" ? 140 : source?.category === "recurring" ? 75 : 0;
+  const endsAt = Date.parse(source?.availability?.endsAt);
+  const deadline = endsAt - Date.now() <= 7 * 86400000 ? 240 : source?.category === "limited-time" ? 140 : source?.category === "recurring" ? 75 : 0;
   const exploration = source?.subcategory === "exploration" ? (pkg.audience === "new" ? 35 : 10) : 0;
   return confidence + priority + efficiency + deadline + exploration;
 }
@@ -227,8 +262,8 @@ function recommendedPool(pkg) {
     .sort((a, b) => b.score - a.score);
 }
 
-function statusLabel(status) { return ({ confirmed: "已确认", estimated: "估算", pending: "待确认", conditional: "有条件", expired: "已过期" }[status] || "待确认"); }
-function statusClass(status) { return ({ confirmed: "confirmed", estimated: "estimated", pending: "pending", conditional: "conditional", expired: "expired" }[status] || "pending"); }
+function statusLabel(status) { return ({ confirmed: "已确认", estimated: "估算", pending: "待确认", conditional: "有条件", expired: "已过期", upcoming: "未开放" }[status] || "待确认"); }
+function statusClass(status) { return ({ confirmed: "confirmed", estimated: "estimated", pending: "pending", conditional: "conditional", expired: "expired", upcoming: "optional" }[status] || "pending"); }
 function priorityLabel(priority) { return ({ "must-do": "优先完成", recommended: "值得安排", optional: "有余力再做" }[priority] || priority); }
 function audienceLabel(audience) { return ({ new: "新玩家", returning: "回坑玩家", active: "持续游玩" }[audience] || audience); }
 function tierLabel(tier) { return tier === "big-pity" ? "大保底收手" : "尽量多拿"; }
@@ -239,7 +274,7 @@ function renderPackageList() {
     return `<button class="package-option ${pkg.id === state.packageId ? "is-active" : ""}" data-package="${escapeHtml(pkg.id)}" type="button">
       <span class="package-option-top"><span class="route-pill">${escapeHtml(audienceLabel(pkg.audience))}</span><span class="route-pill">${escapeHtml(tierLabel(pkg.goalTier))}</span></span>
       <h3>${escapeHtml(pkg.title)}</h3>
-      <small>${stats.done}/${stats.total} 项已完成 · ${pkg.estimatedTotalHours} 小时估算</small>
+      <small>${stats.done}/${stats.total} 项已完成${pkg.estimatedTotalHours ? ` · ${pkg.estimatedTotalHours} 小时估算` : ""}</small>
     </button>`;
   }).join("");
   $$('[data-package]').forEach((button) => button.addEventListener("click", () => {
@@ -253,27 +288,54 @@ function renderPackageList() {
 
 function renderHeader(pkg) {
   const phase = state.meta.phases.find((item) => item.phase === pkg.bannerPhase) || state.meta.phases[0];
-  $("#top-version").textContent = `原神 ${state.version} · ${phase.bannerName}`;
+  const preparation = state.meta.preparation;
+  const beforeLaunch = cnDate() < phase.startDate;
+  $("#top-version").textContent = preparation && beforeLaunch
+    ? `原神 ${preparation.previousVersion} · ${preparation.previousBanner} ｜ ${state.version} 备战`
+    : `原神 ${state.version} · ${phase.bannerName}`;
   $("#sidebar-version").textContent = state.version;
   $("#footer-version").textContent = `${state.version} · ${pkg.planWindow?.calculatedAt || "--"}`;
   $("#package-audience").textContent = `${audienceLabel(pkg.audience)} / ${tierLabel(pkg.goalTier)}`;
   $("#package-title").textContent = pkg.title;
   $("#package-summary").textContent = pkg.summary;
+  if (preparation) {
+    $("#hero-title").textContent = preparation.title;
+    $("#hero-description").textContent = preparation.description;
+  }
 }
 
 function renderCountdown() {
   const phase = state.meta.phases[0];
-  const end = new Date(`${phase.endDate}T17:59:00+08:00`).getTime();
-  const start = new Date(`${phase.startDate}T11:00:00+08:00`).getTime();
+  const preparation = state.meta.preparation;
+  const endsAt = phase.endsAt || `${phase.endDate}T17:59:00+08:00`;
+  const end = Date.parse(endsAt);
+  const start = Date.parse(`${phase.startDate}T11:00:00+08:00`);
+  let latestStatuses;
   const tick = () => {
     const now = Date.now();
+    if (preparation) {
+      const statuses = `${cnDate(now)}:${state.sources.map((source) => taskBucket({}, source)).join(",")}`;
+      if (latestStatuses && statuses !== latestStatuses) render();
+      latestStatuses = statuses;
+    }
+    if (preparation && !phase.endsAt) {
+      const today = cnDate(now);
+      const daysToLaunch = Math.round((Date.parse(phase.startDate) - Date.parse(today)) / 86400000);
+      $("#window-label").textContent = `${state.version} 上半祈愿`;
+      $("#countdown").textContent = daysToLaunch > 0 ? `距更新 ${daysToLaunch} 天` : daysToLaunch === 0 ? "今日更新" : today < phase.endDate ? "上半祈愿期" : "请查阅当期祈愿";
+      $("#phase-window").textContent = `${phase.startDate.replaceAll("-", ".")} 更新后开池`;
+      $("#window-left").textContent = daysToLaunch > 0 ? `${preparation.previousVersion} 祈愿截止 ${deadlineLabel(preparation.previousPhaseEndsAt)}` : "开池及结束时刻以祈愿公告为准";
+      $("#window-date").textContent = `预计换池 ${shortDate(phase.endDate)}`;
+      $("#window-progress").parentElement.hidden = true;
+      return;
+    }
     const remaining = Math.max(0, end - now);
     const totalSeconds = Math.floor(remaining / 1000);
     const d = Math.floor(totalSeconds / 86400);
     const h = Math.floor((totalSeconds % 86400) / 3600);
     const m = Math.floor((totalSeconds % 3600) / 60);
     $("#countdown").textContent = remaining ? `${d}天 ${String(h).padStart(2, "0")}小时` : "卡池已结束";
-    $("#phase-window").textContent = `${phase.startDate.replaceAll("-", ".")} - ${phase.endDate.replaceAll("-", ".")} 17:59`;
+    $("#phase-window").textContent = `${phase.startDate.replaceAll("-", ".")} - ${endsAt.slice(0, 10).replaceAll("-", ".")} ${endsAt.slice(11, 16)}`;
     $("#window-left").textContent = remaining ? `还剩 ${d}天 ${h}小时 ${m}分钟` : "请切换到下一期卡池数据";
     $("#window-date").textContent = `目标：${phase.endDate.replaceAll("-", ".")}`;
     $("#window-progress").style.width = `${Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100))}%`;
@@ -283,6 +345,22 @@ function renderCountdown() {
   state.countdownTimer = setInterval(tick, 60000);
 }
 
+function shortDate(date) {
+  return `${Number(date.slice(5, 7))} 月 ${Number(date.slice(8, 10))} 日`;
+}
+
+function deadlineLabel(timestamp) {
+  return `${shortDate(timestamp)} ${timestamp.slice(11, 16)}`;
+}
+
+function availabilityText(source) {
+  const { startsOn, startsAt, endsOn, endsAt } = source?.availability || {};
+  const start = startsAt ? deadlineLabel(startsAt) : startsOn ? shortDate(startsOn) : "";
+  const end = endsAt ? deadlineLabel(endsAt) : endsOn ? shortDate(endsOn) : "";
+  if (start && end) return `${start} 至 ${end}`;
+  return end ? `${end} 截止` : start ? `${start} 起` : "";
+}
+
 function statCard(label, value, sub, color) { return `<div class="stat-card ${color}"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-sub">${sub}</div></div>`; }
 
 function renderStats(pkg) {
@@ -290,9 +368,10 @@ function renderStats(pkg) {
   const progress = progressStats(pkg);
   const target = targetState(pkg);
   const targetValue = target.type === "fixed" ? `${target.gap} 抽` : "持续";
-  const targetSub = target.type === "fixed" ? (hasResourceInput() ? `距离目标还差 ${target.gap * 160} 原石等值` : `默认按 ${target.targetWishes} 抽计算，尚未填写资源`) : "资源池会持续推荐未完成高价值内容";
+  const gemGap = target.type === "fixed" ? Math.max(0, (target.targetWishes - ownedCurrency("intertwinedFates")) * 160 - ownedCurrency("primogems")) : null;
+  const targetSub = target.type === "fixed" ? (hasResourceInput() ? `还需 ${gemGap.toLocaleString()} 原石等值` : `保守目标 ${target.targetWishes} 抽 · 尚未填写库存`) : "资源池会持续推荐未完成高价值内容";
   return `<div class="stat-grid">
-    ${statCard(target.type === "fixed" ? "距离角色目标" : "套餐目标", targetValue, targetSub, "accent")}
+    ${statCard(escapeHtml(target.characterGoal?.label || (target.type === "fixed" ? "距离角色目标" : "套餐目标")), targetValue, targetSub, "accent")}
     ${statCard("当前抽卡资源", hasResourceInput() ? `${target.owned} 抽` : "未填写", hasResourceInput() ? `${Math.max(0, Number(state.profile.primogems) || 0)} 原石 · ${Math.max(0, Number(state.profile.intertwinedFates) || 0)} 纠缠之缘` : "不填写也可以继续使用套餐", "green")}
     ${statCard("估算原石", `${totals.estimated.primogems.toLocaleString()}`, "将和已确认资源分开显示", "yellow")}
     ${statCard("资源池进度", `${progress.percent}%`, `${progress.done}/${progress.total} 项已完成`, "red")}
@@ -300,16 +379,18 @@ function renderStats(pkg) {
 }
 
 function choiceButtons(field, options, current) {
-  return options.map((option) => `<button class="choice-button ${current === option.id ? "is-active" : ""}" data-profile-choice="${field}" data-choice-value="${option.id}" type="button">${option.label}</button>`).join("");
+  return options.map((option) => `<button class="choice-button ${current === option.id ? "is-active" : ""}" data-profile-choice="${field}" data-choice-value="${escapeHtml(option.id)}" type="button" aria-pressed="${current === option.id}">${escapeHtml(option.label)}</button>`).join("");
 }
 
 function renderProfilePanel(pkg) {
   const target = targetState(pkg);
+  const goals = characterGoalOptions(pkg);
   const summary = target.type === "fixed"
     ? (hasResourceInput() ? `当前按 ${target.targetWishes} 抽保守估算，还差 ${target.gap} 抽。` : `当前使用默认最坏情况 ${target.targetWishes} 抽；补充资源后才会计算个人差额。`)
     : "当前套餐没有抽数上限；补充资源可记录你的现有抽卡储备。";
   return `<section class="profile-panel ${state.profileOpen ? "is-open" : ""}">
     <div class="profile-summary"><div><p class="eyebrow">OPTIONAL PERSONALIZATION</p><h3>让推荐更准确</h3><p>${escapeHtml(summary)}</p></div><button class="outline-button" data-profile-toggle type="button">${state.profileOpen ? "收起设置" : "填写资源"}</button></div>
+    ${goals.length ? `<div class="character-goal"><div class="choice-row" role="group" aria-label="祈愿目标">${choiceButtons("characterGoal", goals, target.characterGoal.id)}</div><p class="muted">两个角色池共享垫数和大保底。双抽预算只在第一位扣除当前垫数，第二位从 0 起按最多 180 抽计。</p></div>` : ""}
     ${state.profileOpen ? `<div class="profile-form">
       <div class="profile-field"><label for="profile-primogems">当前原石</label><input id="profile-primogems" data-profile-field="primogems" inputmode="numeric" min="0" type="number" placeholder="可留空" value="${escapeHtml(state.profile.primogems)}" /></div>
       <div class="profile-field"><label for="profile-fates">当前纠缠之缘</label><input id="profile-fates" data-profile-field="intertwinedFates" inputmode="numeric" min="0" type="number" placeholder="可留空" value="${escapeHtml(state.profile.intertwinedFates)}" /></div>
@@ -333,6 +414,7 @@ function taskRow(task, source, compact = false, score = null) {
   const followed = linkedIds.filter((id) => guideCoverageStatus(id) === "followed").length;
   const bucket = taskBucket(task, source);
   const reward = sourceRewardText(source);
+  const timing = availabilityText(source);
   const resources = linkedIds.map((id) => {
     const item = catalogById(id);
     const childDone = Boolean(state.progress[id]);
@@ -348,17 +430,19 @@ function taskRow(task, source, compact = false, score = null) {
   }).join("");
   const resourcesOpen = linkedIds.length && !compact && state.openTaskResources.has(task.sourceId) && !done;
   const groupCheck = linkedIds.length
-    ? `<input class="task-check" type="checkbox" data-task-group="${escapeHtml(task.sourceId)}" ${done ? "checked" : ""} aria-label="标记 ${escapeHtml(source?.name)} 全部子资源已完成" />`
+    ? `<input class="task-check" type="checkbox" data-task-group="${escapeHtml(task.sourceId)}" ${done ? "checked" : ""} ${bucket === "upcoming" ? "disabled" : ""} aria-label="标记 ${escapeHtml(source?.name)} 全部子资源已完成" />`
     : "";
   const singleCheck = !linkedIds.length
-    ? `<input class="task-check" type="checkbox" data-task="${escapeHtml(task.sourceId)}" ${done ? "checked" : ""} aria-label="标记 ${escapeHtml(source?.name)} 已完成" />`
+    ? `<input class="task-check" type="checkbox" data-task="${escapeHtml(task.sourceId)}" ${done ? "checked" : ""} ${bucket === "upcoming" ? "disabled" : ""} aria-label="标记 ${escapeHtml(source?.name)} 已完成" />`
     : "";
   return `<article class="task-row ${done ? "is-done" : ""}">
     ${groupCheck || singleCheck}
     <div class="task-content"><div class="task-head"><div class="task-primary"><div class="task-title ${done ? "is-done" : ""}">${escapeHtml(source?.name || task.sourceId)}</div>
-      <div class="task-meta"><span class="tag ${task.priority === "must-do" ? "must" : task.priority === "recommended" ? "recommended" : "optional"}">${priorityLabel(task.priority)}</span><span class="tag ${statusClass(bucket)}">${statusLabel(bucket)}</span>${followed && !done ? `<span class="tag followed">一条龙已跟随 ${followed}/${linkedIds.length}</span>` : ""}<span>${source?.estimatedMinutes || 0} 分钟</span>${score !== null ? `<span>推荐分 ${score}</span>` : ""}</div>
+      <div class="task-meta"><span class="tag ${task.priority === "must-do" ? "must" : task.priority === "recommended" ? "recommended" : "optional"}">${priorityLabel(task.priority)}</span><span class="tag ${statusClass(bucket)}">${statusLabel(bucket)}</span>${followed && !done ? `<span class="tag followed">一条龙已跟随 ${followed}/${linkedIds.length}</span>` : ""}${timing ? `<span>${escapeHtml(timing)}</span>` : ""}<span>${source?.estimatedMinutes || 0} 分钟</span>${Number.isFinite(score) ? `<span>推荐分 ${score}</span>` : ""}</div>
       ${task.note && !compact ? `<div class="task-meta">${escapeHtml(task.note)}</div>` : ""}</div>
       <div class="task-reward">${escapeHtml(reward)}</div></div>
+      ${!compact && state.meta.preparation && source?.description ? `<p class="task-detail">${escapeHtml(source.description)}${source.prerequisite ? ` ${escapeHtml(source.prerequisite)}` : ""}</p>` : ""}
+      ${source?.reference ? `<div class="source-links task-guide-links"><a href="${escapeHtml(source.reference.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.reference.title)} ↗</a></div>` : ""}
       ${!compact && source?.eventInfo ? `<section class="event-info"><div class="event-info-head"><strong>${escapeHtml(source.eventInfo.title)}</strong><span class="event-info-label">活动说明</span></div><p>${escapeHtml(source.eventInfo.summary)}</p><dl><div><dt>开放窗口</dt><dd>${escapeHtml(source.eventInfo.window)}</dd></div><div><dt>参与前提</dt><dd>${escapeHtml(source.eventInfo.requirements)}</dd></div><div><dt>奖励口径</dt><dd>${escapeHtml(source.eventInfo.rewardNote)}</dd></div></dl></section>` : ""}
       ${!compact && linkedIds.length ? `<details class="task-resources" data-task-source="${escapeHtml(task.sourceId)}" ${resourcesOpen ? "open" : ""}><summary><span>关联一次性资源</span><span>${linkedIds.filter((id) => state.progress[id]).length}/${linkedIds.length} 已完成</span></summary><div class="linked-resource-list">${resources}</div></details>` : ""}
       ${compact && linkedIds.length ? `<button class="small-link" data-tab-link="tasks" type="button">查看 ${linkedIds.length} 项子资源 →</button>` : ""}
@@ -374,12 +458,12 @@ function renderOverview(pkg) {
     <div class="guide-note">资源池覆盖整个卡池期，不会每天替换清单。这里根据套餐策略、资源可信度、期限、单位时间收益和你的已完成项，挑出下一批值得做的内容。</div>
     <div class="content-grid section-band">
       <section class="framed-panel"><div class="panel-title-row"><div><h3>下一批推荐</h3><p class="muted">${state.profile.dailyMinutes === "default" ? `采用套餐默认节奏（${pkg.rankingStrategy.defaultDailyMinutes} 分钟/天）` : "已按你的时间偏好缩放推荐范围"}</p></div><button class="small-link" data-tab-link="tasks" type="button">查看资源池 →</button></div>
-        <div class="task-list">${recommendations.length ? recommendations.map((item) => taskRow(item.task, item.source, true, item.score)).join("") : `<div class="empty-state">当前资源池已完成或只剩过期项目。</div>`}</div>
+        <div class="task-list">${recommendations.length ? recommendations.map((item) => taskRow(item.task, item.source, true, item.score)).join("") : `<div class="empty-state">当前没有可推荐的任务。可在资源池查看后续活动。</div>`}</div>
       </section>
       <section class="framed-panel"><div class="panel-title-row"><h3>奖励口径</h3><span class="tag confirmed">分开统计</span></div><div class="info-grid" style="grid-template-columns:1fr">
-        <div class="info-block"><strong>已确认</strong><p>${totals.confirmed.primogems} 原石<br />${totals.confirmed.intertwinedFates} 纠缠之缘 · ${totals.confirmed.acquaintFates} 相遇之缘</p></div>
+        <div class="info-block"><strong>${state.meta.preparation ? "已开放且未标记领取" : "已确认"}</strong><p>${totals.confirmed.primogems} 原石<br />${totals.confirmed.intertwinedFates} 纠缠之缘 · ${totals.confirmed.acquaintFates} 相遇之缘</p></div>
         <div class="info-block"><strong>估算 / 待确认</strong><p>${totals.estimated.primogems} 估算原石 · ${totals.pending.primogems} 待确认原石</p></div>
-        <div class="info-block"><strong>条件性</strong><p>${totals.conditional.intertwinedFates} 纠缠之缘 · ${totals.conditional.acquaintFates} 相遇之缘，需要已有星尘、星辉或纪行条件。</p></div>
+        <div class="info-block"><strong>条件性</strong><p>${totals.conditional.primogems} 原石 · ${totals.conditional.intertwinedFates} 纠缠之缘 · ${totals.conditional.acquaintFates} 相遇之缘。按任务前置、挑战进度或商店库存领取。</p></div>
       </div></section>
     </div>
     <section class="section-band"><div class="section-head"><div><h3>本期执行节奏</h3><p>资源池不会消失；时间多就继续向下做，时间少就优先完成上方推荐。</p></div></div><div class="framed-panel"><div class="timeline">${(pkg.timeline || []).map((item) => `<div class="timeline-item"><div class="timeline-date"><span class="timeline-marker"></span><span>${escapeHtml(item.dayRange)}</span></div><div class="timeline-copy"><h4>${escapeHtml(item.focus)}</h4><p>${escapeHtml(item.notes || "")}</p></div></div>`).join("")}</div></div></section>`;
@@ -391,10 +475,10 @@ function renderTasks(pkg) {
   const priorityRank = { "must-do": 0, recommended: 1, optional: 2 };
   const ranked = pool(pkg)
     .map((task) => ({ task, source: sources.get(task.sourceId), score: priorityScore({ ...task, availabilityStatus: taskCompleted(task) ? "completed" : task.availabilityStatus }, sources.get(task.sourceId), pkg), done: taskCompleted(task) }))
-    .sort((a, b) => Number(a.done) - Number(b.done) || priorityRank[a.task.priority] - priorityRank[b.task.priority] || b.score - a.score);
+    .sort((a, b) => Number(a.done) - Number(b.done) || Number(Number.isFinite(b.score)) - Number(Number.isFinite(a.score)) || priorityRank[a.task.priority] - priorityRank[b.task.priority] || b.score - a.score);
   const tasks = ranked.filter((item) => state.taskFilter === "all" || item.task.priority === state.taskFilter);
   const stats = progressStats(pkg);
-  return `${renderStats(pkg)}<section class="framed-panel"><div class="panel-title-row"><div><h3>资源池</h3><div class="progress-summary"><span>${stats.done}/${stats.total} 已完成</span><span class="mini-track"><span style="width:${stats.percent}%"></span></span></div></div><span class="muted">已完成和过期项目不会进入下一批推荐</span></div>
+  return `${renderStats(pkg)}<section class="framed-panel"><div class="panel-title-row"><div><h3>资源池</h3><div class="progress-summary"><span>${stats.done}/${stats.total} 已完成</span><span class="mini-track"><span style="width:${stats.percent}%"></span></span></div></div><span class="muted">下一批推荐仅显示已开放且未完成的任务</span></div>
     <div class="priority-bar">${filters.map((filter) => `<button class="filter-button ${state.taskFilter === filter.id ? "is-active" : ""}" data-filter="${filter.id}" type="button">${filter.label}</button>`).join("")}</div>
     <div class="task-list">${tasks.length ? tasks.map((item) => taskRow(item.task, item.source, false, item.score)).join("") : `<div class="empty-state">这个筛选下没有可继续推荐的资源。</div>`}</div></section>`;
 }
@@ -446,10 +530,13 @@ function renderMaterials(pkg) {
   const charIds = pkg.materialPlan?.characterIds || [];
   const c = character?.character || {};
   const a = character?.ascension || {};
+  const preparation = character?.preparation;
+  const preparationMarkup = preparation ? `<div class="info-grid material-preparation">${preparation.steps.map((step) => `<div class="info-block"><strong>${escapeHtml(step.title)}</strong><p>${escapeHtml(step.description)}</p></div>`).join("")}</div><div class="source-links">${(character.verification?.sources || []).map((source) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title)} ↗</a>`).join("")}</div>` : "";
   return `<section class="framed-panel"><div class="panel-title-row"><div><h3>养成计划</h3><p class="muted">攒原石期间同步准备，抽到后减少等待刷新时间。</p></div><span class="tag confirmed">${escapeHtml(c.name || "角色")}</span></div>
     <div class="material-character-tabs">${charIds.map((id) => `<button class="character-tab ${id === state.characterId ? "is-active" : ""}" data-character="${id}" type="button">${escapeHtml(state.characters[id]?.character?.name || id)}</button>`).join("")}</div>
     <div class="material-summary"><div class="material-cell"><small>元素 / 武器</small><strong>${escapeHtml(elementLabels[c.element] || c.element || "--")} · ${escapeHtml(weaponLabels[c.weaponType] || c.weaponType || "--")}${character?.weapon?.name ? `：${escapeHtml(character.weapon.name)}` : ""}</strong></div><div class="material-cell"><small>地区特产</small><strong>${escapeHtml(a.localSpecialty?.name || "--")} · ${a.localSpecialty?.totalNeeded || "--"}</strong></div><div class="material-cell"><small>普通 BOSS</small><strong>${escapeHtml(a.normalBoss?.name || "--")}</strong></div><div class="material-cell"><small>特产刷新</small><strong>${a.localSpecialty?.growthTime || "--"} 小时</strong></div></div>
     <div class="info-grid"><div class="info-block"><strong>天赋材料</strong><p>${escapeHtml(character?.talents?.[0]?.book?.name || "--")}<br />${escapeHtml(character?.talents?.[0]?.book?.domainName || "--")} · ${escapeHtml((character?.talents?.[0]?.book?.availableDays || []).map((day) => dayLabels[day] || day).join(" / "))}</p></div><div class="info-block"><strong>周本材料</strong><p>${escapeHtml(character?.talents?.[0]?.weeklyBoss?.name || "--")}<br />${escapeHtml(character?.talents?.[0]?.weeklyBoss?.drop || "--")}</p></div><div class="info-block"><strong>圣遗物建议</strong><p>${escapeHtml(character?.misc?.artifactDomain?.name || "--")}<br />${escapeHtml(character?.misc?.artifactDomain?.set || "--")}</p></div></div>
+    ${preparationMarkup}
   </section><section class="framed-panel material-week-panel"><div class="panel-title-row"><div><h3>每周体力安排</h3><p class="muted">按当前套餐的角色目标安排，实际树脂可按库存调整。</p></div><span class="tag confirmed">7 天安排</span></div><div class="week-grid">${(pkg.materialPlan?.weeklySchedule || []).map((day, index) => `<article class="day-column"><header class="day-header"><span class="day-index">${String(index + 1).padStart(2, "0")}</span><h4>${escapeHtml(days[index] || day.day)}</h4><span class="day-count">${day.activities?.length || 0} 项</span></header><div class="day-activities">${(day.activities || []).map(materialActivity).join("")}</div></article>`).join("")}</div></section>`;
 }
 
@@ -698,6 +785,7 @@ function render() {
 async function loadData() {
   const current = await fetch("data/current.json").then((response) => response.json());
   state.version = current.version;
+  document.title = `原石筹备 | 原神 ${state.version}`;
   const base = `data/versions/${state.version}`;
   const packageFiles = ["new-player-big-pity", "new-player-max", "returning-big-pity", "returning-max"];
   const [meta, sources, ...packages] = await Promise.all([fetch(`${base}/meta.json`).then((response) => response.json()), fetch(`${base}/primogems.json`).then((response) => response.json()), ...packageFiles.map((id) => fetch(`${base}/packages/${id}.json`).then((response) => response.json()))]);
@@ -729,6 +817,7 @@ async function loadData() {
   } catch (error) {
     console.warn("一次性资源目录加载失败", error);
   }
+  state.evidence.unshift(...(meta.evidence || []));
   state.packageId = packages[0].id;
   loadProgress();
   loadProfile();
