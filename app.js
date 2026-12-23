@@ -145,11 +145,21 @@ function rewardText(rewards) {
 }
 
 function sourceRewardText(source) {
+  if (source?.dailyPrimogems) return `${source.dailyPrimogems} 原石 / 日 · 剩余最多 ${sourceRewards(source).primogems}`;
   return source?.rewardLabel || (source?.id === "starglitter-exchange" ? "无上限" : rewardText(source?.rewards));
 }
 
 function cnDate(now = Date.now()) {
   return new Date(now + 8 * 3600000).toISOString().slice(0, 10);
+}
+
+function sourceRewards(source, now = Date.now()) {
+  if (!source.dailyPrimogems) return source.rewards;
+  const start = Math.max(now, Date.parse(source.availability.startsAt));
+  const end = Date.parse(source.availability.endsAt);
+  const gameDay = (time) => Math.floor((time + 4 * 3600000) / 86400000);
+  const remainingDays = start < end ? gameDay(end - 1) - gameDay(start) + 1 : 0;
+  return { ...source.rewards, primogems: remainingDays * source.dailyPrimogems };
 }
 
 function taskBucket(task, source) {
@@ -164,14 +174,14 @@ function taskBucket(task, source) {
 }
 
 function rewardTotals(pkg) {
-  const totals = { confirmed: emptyRewards(), estimated: emptyRewards(), conditional: emptyRewards(), pending: emptyRewards(), expired: emptyRewards() };
+  const totals = { confirmed: emptyRewards(), estimated: emptyRewards(), conditional: emptyRewards(), pending: emptyRewards(), upcoming: emptyRewards(), expired: emptyRewards() };
   const sources = sourceMap();
   pool(pkg).forEach((task) => {
     if (state.meta.preparation && taskCompleted(task)) return;
     const source = sources.get(task.sourceId);
     const bucket = taskBucket(task, source);
     if (!source?.rewards || !totals[bucket]) return;
-    addRewards(totals[bucket], source.rewards);
+    addRewards(totals[bucket], sourceRewards(source));
   });
   return totals;
 }
@@ -246,7 +256,7 @@ function priorityScore(task, source, pkg) {
   const confidence = { confirmed: 180, estimated: 85, pending: 20, conditional: 30 }[bucket] || 0;
   const priority = pkg.rankingStrategy.priorityWeights[task.priority] || 0;
   const rewards = source?.rewards || emptyRewards();
-  const rewardValue = rewards.primogems + rewards.intertwinedFates * 160;
+  const rewardValue = (source?.dailyPrimogems || rewards.primogems) + rewards.intertwinedFates * 160;
   const efficiency = Math.min(130, Math.round((rewardValue / Math.max(source?.estimatedMinutes || 20, 20)) * 6));
   const endsAt = Date.parse(source?.availability?.endsAt);
   const deadline = endsAt - Date.now() <= 7 * 86400000 ? 240 : source?.category === "limited-time" ? 140 : source?.category === "recurring" ? 75 : 0;
@@ -314,7 +324,7 @@ function renderCountdown() {
   const tick = () => {
     const now = Date.now();
     if (preparation) {
-      const statuses = `${cnDate(now)}:${state.sources.map((source) => taskBucket({}, source)).join(",")}`;
+      const statuses = `${cnDate(now)}:${cnDate(now - 4 * 3600000)}:${state.sources.map((source) => taskBucket({}, source)).join(",")}`;
       if (latestStatuses && statuses !== latestStatuses) render();
       latestStatuses = statuses;
     }
@@ -438,7 +448,7 @@ function taskRow(task, source, compact = false, score = null) {
   return `<article class="task-row ${done ? "is-done" : ""}">
     ${groupCheck || singleCheck}
     <div class="task-content"><div class="task-head"><div class="task-primary"><div class="task-title ${done ? "is-done" : ""}">${escapeHtml(source?.name || task.sourceId)}</div>
-      <div class="task-meta"><span class="tag ${task.priority === "must-do" ? "must" : task.priority === "recommended" ? "recommended" : "optional"}">${priorityLabel(task.priority)}</span><span class="tag ${statusClass(bucket)}">${statusLabel(bucket)}</span>${followed && !done ? `<span class="tag followed">一条龙已跟随 ${followed}/${linkedIds.length}</span>` : ""}${timing ? `<span>${escapeHtml(timing)}</span>` : ""}<span>${source?.estimatedMinutes || 0} 分钟</span>${Number.isFinite(score) ? `<span>推荐分 ${score}</span>` : ""}</div>
+      <div class="task-meta"><span class="tag ${task.priority === "must-do" ? "must" : task.priority === "recommended" ? "recommended" : "optional"}">${priorityLabel(task.priority)}</span><span class="tag ${statusClass(bucket)}">${statusLabel(bucket)}</span>${bucket === "upcoming" && source?.verification?.status === "pending" ? '<span class="tag pending">奖励待确认</span>' : ""}${followed && !done ? `<span class="tag followed">一条龙已跟随 ${followed}/${linkedIds.length}</span>` : ""}${timing ? `<span>${escapeHtml(timing)}</span>` : ""}<span>${source?.estimatedMinutes || 0} 分钟</span>${Number.isFinite(score) ? `<span>推荐分 ${score}</span>` : ""}</div>
       ${task.note && !compact ? `<div class="task-meta">${escapeHtml(task.note)}</div>` : ""}</div>
       <div class="task-reward">${escapeHtml(reward)}</div></div>
       ${!compact && state.meta.preparation && source?.description ? `<p class="task-detail">${escapeHtml(source.description)}${source.prerequisite ? ` ${escapeHtml(source.prerequisite)}` : ""}</p>` : ""}
@@ -446,7 +456,7 @@ function taskRow(task, source, compact = false, score = null) {
       ${!compact && source?.eventInfo ? `<section class="event-info"><div class="event-info-head"><strong>${escapeHtml(source.eventInfo.title)}</strong><span class="event-info-label">活动说明</span></div><p>${escapeHtml(source.eventInfo.summary)}</p><dl><div><dt>开放窗口</dt><dd>${escapeHtml(source.eventInfo.window)}</dd></div><div><dt>参与前提</dt><dd>${escapeHtml(source.eventInfo.requirements)}</dd></div><div><dt>奖励口径</dt><dd>${escapeHtml(source.eventInfo.rewardNote)}</dd></div></dl></section>` : ""}
       ${!compact && linkedIds.length ? `<details class="task-resources" data-task-source="${escapeHtml(task.sourceId)}" ${resourcesOpen ? "open" : ""}><summary><span>关联一次性资源</span><span>${linkedIds.filter((id) => state.progress[id]).length}/${linkedIds.length} 已完成</span></summary><div class="linked-resource-list">${resources}</div></details>` : ""}
       ${compact && linkedIds.length ? `<button class="small-link" data-tab-link="tasks" type="button">查看 ${linkedIds.length} 项子资源 →</button>` : ""}
-      ${!compact && !linkedIds.length && source?.guideLinks?.length ? `<div class="source-links task-guide-links">${source.guideLinks.map((link) => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer">查看执行攻略：${escapeHtml(link.title || "打开攻略")} ↗</a>`).join("")}</div>` : ""}
+      ${!linkedIds.length && source?.guideLinks?.length ? `<div class="source-links task-guide-links">${(compact ? source.guideLinks.slice(0, 1) : source.guideLinks).map((link) => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer">查看执行攻略：${escapeHtml(link.title || "打开攻略")} ↗</a>`).join("")}</div>` : ""}
     </div>
   </article>`;
 }
@@ -464,6 +474,7 @@ function renderOverview(pkg) {
         <div class="info-block"><strong>${state.meta.preparation ? "已开放且未标记领取" : "已确认"}</strong><p>${totals.confirmed.primogems} 原石<br />${totals.confirmed.intertwinedFates} 纠缠之缘 · ${totals.confirmed.acquaintFates} 相遇之缘</p></div>
         <div class="info-block"><strong>估算 / 待确认</strong><p>${totals.estimated.primogems} 估算原石 · ${totals.pending.primogems} 待确认原石</p></div>
         <div class="info-block"><strong>条件性</strong><p>${totals.conditional.primogems} 原石 · ${totals.conditional.intertwinedFates} 纠缠之缘 · ${totals.conditional.acquaintFates} 相遇之缘。按任务前置、挑战进度或商店库存领取。</p></div>
+        ${state.meta.preparation ? `<div class="info-block"><strong>后续开放</strong><p>${rewardText(totals.upcoming)}。待活动开放及满足领取条件后加入可得资源。</p></div>` : ""}
       </div></section>
     </div>
     <section class="section-band"><div class="section-head"><div><h3>本期执行节奏</h3><p>资源池不会消失；时间多就继续向下做，时间少就优先完成上方推荐。</p></div></div><div class="framed-panel"><div class="timeline">${(pkg.timeline || []).map((item) => `<div class="timeline-item"><div class="timeline-date"><span class="timeline-marker"></span><span>${escapeHtml(item.dayRange)}</span></div><div class="timeline-copy"><h4>${escapeHtml(item.focus)}</h4><p>${escapeHtml(item.notes || "")}</p></div></div>`).join("")}</div></div></section>`;
@@ -545,10 +556,14 @@ function renderSources() {
   const categoryLabels = { "limited-time": "限时资源", recurring: "周期资源", "one-time": "一次性资源" };
   const subcategoryLabels = { maintenance: "维护补偿", "live-stream": "前瞻直播", "daily-commission": "每日委托", exchange: "商店兑换", "archon-quest": "魔神任务", exploration: "探索与首通", "world-quest": "世界任务", achievement: "成就", "spiral-abyss": "深境螺旋", "imaginary-theater": "幻想真境剧诗", event: "版本活动", "web-event": "网页活动", other: "其他" };
   const categoryOrder = ["limited-time", "recurring", "one-time"];
-  const groups = categoryOrder.map((category) => ({ category, items: state.sources.filter((source) => source.category === category) })).filter((group) => group.items.length);
+  const order = (source) => ({ upcoming: 1, expired: 2 }[taskBucket({}, source)] || 0);
+  const groups = categoryOrder.map((category) => ({
+    category,
+    items: state.sources.filter((source) => source.category === category).sort((a, b) => order(a) - order(b))
+  })).filter((group) => group.items.length);
   const confirmed = state.sources.filter((source) => source.verification?.status === "confirmed").length;
   const activeGroup = groups.find((group) => group.category === state.sourceCategory) || groups[0];
-  const sourceGroup = activeGroup ? `<section class="source-group"><div class="source-group-head"><div><span class="eyebrow">${categoryLabels[activeGroup.category]}</span><h4>${categoryLabels[activeGroup.category]}</h4></div><span class="source-group-count">${activeGroup.items.length} 条</span></div><div class="source-list">${activeGroup.items.map((source) => `<article class="source-card"><div class="source-card-top"><div><div class="source-kicker"><span class="tag optional">${escapeHtml(subcategoryLabels[source.subcategory] || source.subcategory || "其他")}</span><span class="tag ${statusClass(source.verification?.status)}">${statusLabel(source.verification?.status)}</span></div><h4>${escapeHtml(source.name)}</h4></div><span class="task-reward">${escapeHtml(sourceRewardText(source))}</span></div><div class="source-card-meta"><span>${source.isOneTime ? "完成一次" : "可重复 / 按周期"}</span><span>${source.estimatedMinutes ? `${source.estimatedMinutes} 分钟` : "领取不额外耗时"}</span>${source.verification?.checkedAt ? `<span>核验于 ${escapeHtml(source.verification.checkedAt)}</span>` : ""}</div><p>${escapeHtml(source.description || "")}</p>${source.amount?.note ? `<p class="source-card-note">${escapeHtml(source.amount.note)}</p>` : ""}${source.verification?.note ? `<p class="source-card-verification"><span>核验口径</span>${escapeHtml(source.verification.note)}</p>` : ""}</article>`).join("")}</div></section>` : `<div class="empty-state">暂无资源记录。</div>`;
+  const sourceGroup = activeGroup ? `<section class="source-group"><div class="source-group-head"><div><span class="eyebrow">${categoryLabels[activeGroup.category]}</span><h4>${categoryLabels[activeGroup.category]}</h4></div><span class="source-group-count">${activeGroup.items.length} 条</span></div><div class="source-list">${activeGroup.items.map((source) => `<article class="source-card"><div class="source-card-top"><div><div class="source-kicker"><span class="tag optional">${escapeHtml(subcategoryLabels[source.subcategory] || source.subcategory || "其他")}</span><span class="tag ${statusClass(source.verification?.status)}">${statusLabel(source.verification?.status)}</span>${order(source) ? `<span class="tag ${statusClass(taskBucket({}, source))}">${statusLabel(taskBucket({}, source))}</span>` : ""}</div><h4>${escapeHtml(source.name)}</h4></div><span class="task-reward">${escapeHtml(sourceRewardText(source))}</span></div><div class="source-card-meta"><span>${source.isOneTime ? "完成一次" : "可重复 / 按周期"}</span><span>${source.estimatedMinutes ? `${source.estimatedMinutes} 分钟` : "领取不额外耗时"}</span>${source.verification?.checkedAt ? `<span>核验于 ${escapeHtml(source.verification.checkedAt)}</span>` : ""}${source.availability ? `<span>${escapeHtml(availabilityText(source))}</span>` : ""}</div><p>${escapeHtml(source.description || "")}</p>${source.amount?.note ? `<p class="source-card-note">${escapeHtml(source.amount.note)}</p>` : ""}${source.verification?.note ? `<p class="source-card-verification"><span>核验口径</span>${escapeHtml(source.verification.note)}</p>` : ""}${source.reference ? `<div class="source-links"><a href="${escapeHtml(source.reference.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.reference.title)} ↗</a></div>` : ""}${source.guideLinks?.length ? `<div class="source-links">${source.guideLinks.map((link) => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer">${escapeHtml(link.title)} ↗</a>`).join("")}</div>` : ""}</article>`).join("")}</div></section>` : `<div class="empty-state">暂无资源记录。</div>`;
   const evidence = state.evidence.map((item) => `<article class="source-card"><div class="source-card-top"><h4>${escapeHtml(item.source?.title || item.id)}</h4><span class="tag confirmed">${escapeHtml(sourceKindLabels[item.source?.kind] || item.source?.kind || "来源")}</span></div><p>${escapeHtml(item.notes || "")}</p>${item.source?.url ? `<div class="source-links"><a href="${escapeHtml(item.source.url)}" target="_blank" rel="noreferrer">打开核验来源 ↗</a></div>` : ""}</article>`).join("");
   return `<section class="framed-panel source-library-panel"><div class="source-library-intro"><div><p class="eyebrow">VERSION SOURCES</p><h3>版本来源库</h3><p class="muted">记录本版本可获得的原石与祈愿道具，并区分资源性质、奖励口径和核验状态。</p></div><div class="source-library-stats"><strong>${state.sources.length}</strong><span>条资源记录</span><strong>${confirmed}</strong><span>已确认</span></div></div><div class="source-category-tabs">${groups.map((group) => `<button class="source-category-tab ${group.category === activeGroup?.category ? "is-active" : ""}" data-source-category="${group.category}" type="button"><span>${categoryLabels[group.category]}</span><small>${group.items.length} 条</small></button>`).join("")}</div><div class="source-groups">${sourceGroup}</div></section>
     <section class="framed-panel source-evidence-panel"><div class="source-library-intro"><div><p class="eyebrow">VERIFICATION SOURCES</p><h3>资源核验来源</h3><p class="muted">官方公告、官网、米游社文章或游戏内界面用于确认奖励、前置和版本信息。</p></div><div class="source-library-stats"><strong>${state.evidence.length}</strong><span>条核验来源</span></div></div><div class="source-list">${evidence || `<div class="empty-state">暂无独立核验来源。</div>`}</div></section>`;

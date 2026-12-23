@@ -108,6 +108,11 @@
       "type": "string",
       "description": "说明按日、按进度发放或暂无可纳入当前计划的定额奖励。"
     },
+    "dailyPrimogems": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "每个国服游戏日的原石上限。需提供 availability.startsAt 和 availability.endsAt，按凌晨四点刷新计算剩余收益。"
+    },
     "isOneTime": {
       "type": "boolean",
       "description": "true if this source can only be claimed once per account"

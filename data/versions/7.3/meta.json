@@ -21,6 +21,27 @@
           "element": "electro",
           "weaponType": "claymore",
           "type": "limited"
+        },
+        {
+          "name": "阿罗夏",
+          "rarity": 4,
+          "element": "electro",
+          "weaponType": "polearm",
+          "type": "standard"
+        },
+        {
+          "name": "莱依拉",
+          "rarity": 4,
+          "element": "cryo",
+          "weaponType": "sword",
+          "type": "standard"
+        },
+        {
+          "name": "砂糖",
+          "rarity": 4,
+          "element": "anemo",
+          "weaponType": "catalyst",
+          "type": "standard"
         }
       ],
       "weaponBanner": [
@@ -31,11 +52,32 @@
         {
           "name": "春潮",
           "rarity": 5
+        },
+        {
+          "name": "柔风游弦",
+          "rarity": 4
+        },
+        {
+          "name": "匣里龙吟",
+          "rarity": 4
+        },
+        {
+          "name": "雨裁",
+          "rarity": 4
+        },
+        {
+          "name": "西风长枪",
+          "rarity": 4
+        },
+        {
+          "name": "祭礼残章",
+          "rarity": 4
         }
       ],
       "startDate": "2026-12-16",
       "endDate": "2027-01-05",
-      "durationDays": 20
+      "durationDays": 20,
+      "endsAt": "2027-01-05T17:59:00+08:00"
     },
     {
       "phase": 2,
@@ -66,10 +108,10 @@
     "previousPhaseEndsAt": "2026-12-15T14:59:00+08:00",
     "previousBanner": "兹白、莉奈娅",
     "carryCatalogFrom": "7.0",
-    "title": "7.3 备战 · 冰之女皇与达妮卡",
-    "description": "先收完 7.2 限时原石。12 月 16 日更新后，「她所眷爱的世界」上半同步迎来冰弓安娜丝塔夏与雷系双手剑达妮卡。"
+    "title": "7.3 攒抽 · 冰之女皇与达妮卡",
+    "description": "上半祈愿至 1 月 5 日 17:59。五星安娜丝塔夏、达妮卡，四星阿罗夏、莱依拉、砂糖。先领当期活动原石，再按个人缺口安排主线、探索和周期奖励。"
   },
-  "notes": "12 月 16 日更新后开池已官宣。1 月 5 日及 1 月 26 日用作前瞻规划日期，国服开关池时刻和四星陪跑以正式祈愿公告为准。",
+  "notes": "7.3 已于 12 月 16 日正式上线。上半角色与武器祈愿于 2027 年 1 月 5 日 17:59 截止；下半精确时刻及四星阵容待正式公告。",
   "evidence": [
     {
       "id": "version-72",
@@ -117,15 +159,6 @@
       "notes": "活动日期与全程奖池用于规划，细则和逐日解锁进度以游戏内为准。"
     },
     {
-      "id": "phase-dates-73",
-      "source": {
-        "title": "前瞻日历及换池日期整理",
-        "url": "https://hoyobuild.com/en/genshin/news/version-7-3-special-program-recap",
-        "kind": "community"
-      },
-      "notes": "按 1 月 5 日预计换池日做备战，正式祈愿公告公布后更新截止时刻。"
-    },
-    {
       "id": "weapon-73",
       "source": {
         "title": "7.3 官方新武器说明",
@@ -142,6 +175,114 @@
         "kind": "official"
       },
       "notes": "两个角色活动祈愿共享垫数和大保底状态。"
+    },
+    {
+      "id": "release-73",
+      "source": {
+        "title": "7.3 国服正式更新说明",
+        "url": "https://ys.mihoyo.com/main/news/detail/168367",
+        "kind": "official"
+      },
+      "notes": "正式更新内容，维护和修复补偿各 300 原石，领取资格及期限不同。"
+    },
+    {
+      "id": "wish-73-phase1",
+      "source": {
+        "title": "7.3 国服活动祈愿第一期",
+        "url": "https://ys.mihoyo.com/main/news/detail/168365",
+        "kind": "official"
+      },
+      "notes": "上半祈愿精确截止为 2027 年 1 月 5 日 17:59。"
+    },
+    {
+      "id": "wish-73-phase1-details",
+      "source": {
+        "title": "7.3 上半完整角色及武器祈愿公告",
+        "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/168308",
+        "kind": "official"
+      },
+      "notes": "两位新五星、阿罗夏、莱依拉、砂糖及两把五星与五把四星武器。"
+    },
+    {
+      "id": "archon-bonus-73-official",
+      "source": {
+        "title": "主线限时奖励官方动态",
+        "url": "https://www.bilibili.com/opus/1281543167278055449",
+        "kind": "official"
+      },
+      "notes": "第七幕与第八幕限时奖励至 1 月 26 日 14:59。"
+    },
+    {
+      "id": "archon-bonus-73-rewards",
+      "source": {
+        "title": "主线限时活动 · 奖励分项核对",
+        "url": "https://wiki.biligame.com/ys/「她所眷爱的世界」",
+        "kind": "community"
+      },
+      "notes": "主线限时原石 500，双角色见闻各 60；额外角色素材按活动页领取。"
+    },
+    {
+      "id": "divergence-73",
+      "source": {
+        "title": "「详寻殊异之理」官方活动公告",
+        "url": "https://ys.mihoyo.com/main/news/detail/168377",
+        "kind": "official"
+      },
+      "notes": "五关找不同，12 月 28 日 03:59 截止，420 原石按活动日历及正式服攻略核对。"
+    },
+    {
+      "id": "divergence-73-rewards",
+      "source": {
+        "title": "正式服找不同活动奖励核对",
+        "url": "https://www.wywyx.com/gonglue/610494.html",
+        "kind": "community"
+      },
+      "notes": "全活动 420 原石。"
+    },
+    {
+      "id": "stygian-73",
+      "source": {
+        "title": "「幽境危战」官方活动公告",
+        "url": "https://www.miyoushe.com/bh3/article/80431257",
+        "kind": "official"
+      },
+      "notes": "幽境危战 12 月 23 日 10:00 开放，1 月 26 日 03:59 截止。紊乱爆发期至 1 月 2 日 03:59。"
+    },
+    {
+      "id": "miliastra-73",
+      "source": {
+        "title": "「奇域秘藏·巧阵角弈」官方说明",
+        "url": "https://www.hoyolab.com/article/47800063?lang=zh-tw",
+        "kind": "official"
+      },
+      "notes": "使用新装扮或试行斗篷参与人气奇域可获 60 原石。"
+    },
+    {
+      "id": "winter-web-73",
+      "source": {
+        "title": "「凛冬将尽」国际服官方活动说明",
+        "url": "https://www.hoyolab.com/article/47811352",
+        "kind": "official"
+      },
+      "notes": "国际服网页活动至 12 月 29 日 23:59:59。新注册及回归玩家专属任务最多 20 原石，国服入口及资格待核。"
+    },
+    {
+      "id": "spiral-abyss-dec",
+      "source": {
+        "title": "深境螺旋周期规则",
+        "url": "https://wiki.hoyolab.com/pc/genshin/entry/5669?lang=zh-cn",
+        "kind": "official"
+      },
+      "notes": "深境螺旋每月 16 日重置，国服游戏日按凌晨 4 点刷新。"
+    },
+    {
+      "id": "theater-dec",
+      "source": {
+        "title": "12 月剧诗奖励、元素及重置日期核验",
+        "url": "https://bittopup.com/zh/article/imaginarium-theater-december-2026-hard-visionary-lunar",
+        "kind": "community"
+      },
+      "notes": "12 月轮换至 1 月 1 日 04:00 前，满足最高难度条件可领最多 1000 原石。"
     }
   ]
 }

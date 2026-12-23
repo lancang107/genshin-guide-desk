@@ -188,7 +188,8 @@
     },
     "verification": {
       "status": "confirmed",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-23",
+      "note": "跨版本限时探索奖励共 400 原石，仍有效至 1 月 26 日 14:59。"
     },
     "isOneTime": true,
     "estimatedMinutes": 210,
@@ -292,7 +293,40 @@
     "difficulty": "easy",
     "description": "完成日常或用历练点结算，再向凯瑟琳领取全部奖励。每天最多 60 原石，按实际登录天数另算。",
     "guideLinks": [],
-    "rewardLabel": "60 原石 / 日"
+    "rewardLabel": "60 原石 / 日",
+    "availability": {
+      "endsAt": "2026-12-23T04:00:00+08:00"
+    }
+  },
+  {
+    "id": "daily-commission-73-phase1",
+    "name": "每日委托与历练点 · 上半剩余",
+    "category": "recurring",
+    "subcategory": "daily-commission",
+    "verification": {
+      "status": "confirmed",
+      "checkedAt": "2026-12-23",
+      "note": "每个国服游戏日 04:00 刷新。按仍可领取的游戏日计算上半最多收益。"
+    },
+    "isOneTime": false,
+    "estimatedMinutes": 12,
+    "difficulty": "easy",
+    "description": "每天完成日常或历练点结算，向凯瑟琳领取全部奖励。每个游戏日最高 60 原石，页面按剩余游戏日计算上限，今日已领则减去 60。全部完成后才勾选。",
+    "guideLinks": [],
+    "amount": {
+      "value": 0,
+      "unit": "primogems"
+    },
+    "rewards": {
+      "primogems": 0,
+      "intertwinedFates": 0,
+      "acquaintFates": 0
+    },
+    "dailyPrimogems": 60,
+    "availability": {
+      "startsAt": "2026-12-23T04:00:00+08:00",
+      "endsAt": "2027-01-05T17:59:00+08:00"
+    }
   },
   {
     "id": "stardust-dec",
@@ -310,7 +344,8 @@
     },
     "verification": {
       "status": "confirmed",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-23",
+      "note": "按未兑换余量与账号实际星尘、星辉库存结算。"
     },
     "isOneTime": false,
     "estimatedMinutes": 1,
@@ -342,7 +377,8 @@
     },
     "verification": {
       "status": "confirmed",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-23",
+      "note": "按未兑换余量与账号实际星尘、星辉库存结算。"
     },
     "isOneTime": false,
     "estimatedMinutes": 1,
@@ -375,7 +411,8 @@
     },
     "verification": {
       "status": "confirmed",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-23",
+      "note": "按未兑换余量与账号实际星尘、星辉库存结算。"
     },
     "isOneTime": false,
     "estimatedMinutes": 1,
@@ -421,64 +458,166 @@
     }
   },
   {
+    "id": "spiral-abyss-dec",
+    "name": "深境螺旋 · 12 月 16 日新一期",
+    "category": "recurring",
+    "subcategory": "spiral-abyss",
+    "verification": {
+      "status": "confirmed",
+      "checkedAt": "2026-12-23",
+      "note": "本期 12 月 16 日至 2027 年 1 月 16 日重置前，满星上限 800 原石。"
+    },
+    "isOneTime": false,
+    "estimatedMinutes": 45,
+    "difficulty": "hard",
+    "description": "12 月 16 日重置后的渊月螺旋，第 9–12 层按已达成星数和未领奖励结算，最多 800 原石。",
+    "guideLinks": [],
+    "amount": {
+      "value": 800,
+      "unit": "primogems"
+    },
+    "rewards": {
+      "primogems": 800,
+      "intertwinedFates": 0,
+      "acquaintFates": 0
+    },
+    "availability": {
+      "startsAt": "2026-12-16T04:00:00+08:00",
+      "endsAt": "2027-01-16T04:00:00+08:00"
+    },
+    "reference": {
+      "title": "深境螺旋周期规则",
+      "url": "https://wiki.hoyolab.com/pc/genshin/entry/5669?lang=zh-cn",
+      "kind": "official"
+    }
+  },
+  {
     "id": "theater-dec",
     "name": "幻想真境剧诗 · 12 月轮换",
     "category": "recurring",
     "subcategory": "imaginary-theater",
     "amount": {
-      "value": 0,
+      "value": 1000,
       "unit": "primogems"
     },
     "rewards": {
-      "primogems": 0,
+      "primogems": 1000,
       "intertwinedFates": 0,
       "acquaintFates": 0
     },
     "verification": {
       "status": "confirmed",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-23",
+      "note": "12 月轮换按通关进度计，最高 1000 原石。"
     },
     "isOneTime": false,
     "estimatedMinutes": 60,
     "difficulty": "hard",
-    "description": "按已解锁难度领取当期奖励，有角色数量和等级要求。",
+    "description": "12 月剧诗按已解锁难度结算，需要满足角色数量及等级条件。月谕难度全部通关最多 1000 原石。",
     "guideLinks": [],
-    "rewardLabel": "按通关进度",
     "reference": {
-      "title": "7.2 官方更新说明",
-      "url": "https://genshin.hoyoverse.com/en/news/detail/167187",
-      "kind": "official"
+      "title": "12 月剧诗奖励、元素及重置日期核验",
+      "url": "https://bittopup.com/zh/article/imaginarium-theater-december-2026-hard-visionary-lunar",
+      "kind": "community"
     },
     "availability": {
-      "endsOn": "2026-12-31"
+      "endsAt": "2027-01-01T04:00:00+08:00"
+    }
+  },
+  {
+    "id": "theater-jan",
+    "name": "幻想真境剧诗 · 1 月轮换",
+    "category": "recurring",
+    "subcategory": "imaginary-theater",
+    "verification": {
+      "status": "confirmed",
+      "checkedAt": "2026-12-23",
+      "note": "每月 1 日刷新，最高难度奖励上限 1000 原石。具体下期阵容以游戏内为准。"
+    },
+    "isOneTime": false,
+    "estimatedMinutes": 60,
+    "difficulty": "hard",
+    "description": "1 月 1 日刷新后，按照相应元素、角色数量和等级要求，领取已通过难度的未领奖励。",
+    "guideLinks": [],
+    "amount": {
+      "value": 1000,
+      "unit": "primogems"
+    },
+    "rewards": {
+      "primogems": 1000,
+      "intertwinedFates": 0,
+      "acquaintFates": 0
+    },
+    "availability": {
+      "startsAt": "2027-01-01T04:00:00+08:00",
+      "endsAt": "2027-02-01T04:00:00+08:00"
+    },
+    "reference": {
+      "title": "7.3 国服正式更新说明",
+      "url": "https://ys.mihoyo.com/main/news/detail/168367",
+      "kind": "official"
     }
   },
   {
     "id": "maintenance-73",
-    "name": "7.3 更新补偿邮件",
+    "name": "7.3 停服更新补偿",
     "category": "limited-time",
     "subcategory": "maintenance",
     "amount": {
-      "value": 0,
+      "value": 300,
       "unit": "primogems"
     },
     "rewards": {
-      "primogems": 0,
+      "primogems": 300,
       "intertwinedFates": 0,
       "acquaintFates": 0
     },
     "verification": {
-      "status": "pending",
-      "checkedAt": "2026-12-10"
+      "status": "confirmed",
+      "checkedAt": "2026-12-23",
+      "note": "300 原石。仅符合维护前冒险等阶条件、且还未领取的账号可领取。"
     },
     "isOneTime": true,
     "estimatedMinutes": 1,
     "difficulty": "easy",
-    "description": "维护结束后查收游戏内邮件，金额和领取条件等待维护公告。",
+    "description": "检查游戏内邮件。12 月 16 日 06:00 前冒险等阶达到 5 级的玩家可领取。补偿领取至本版本结束前，已发邮件有效期 30 天。",
     "guideLinks": [],
     "reference": {
-      "title": "7.3 前瞻特别节目回顾",
-      "url": "https://www.miyoushe.com/zzz/article/79996035",
+      "title": "7.3 国服正式更新说明",
+      "url": "https://ys.mihoyo.com/main/news/detail/168367",
+      "kind": "official"
+    },
+    "availability": {
+      "startsOn": "2026-12-16"
+    }
+  },
+  {
+    "id": "bugfix-compensation-73",
+    "name": "7.3 问题修复补偿",
+    "category": "limited-time",
+    "subcategory": "maintenance",
+    "verification": {
+      "status": "confirmed",
+      "checkedAt": "2026-12-23",
+      "note": "300 原石。12 月 19 日是收取邮件的上线资格截止，已收到的邮件仍按实际有效期领取。"
+    },
+    "isOneTime": true,
+    "estimatedMinutes": 1,
+    "difficulty": "easy",
+    "description": "12 月 16 日 06:00 前达到冒险等阶 5，且已于 12 月 19 日 06:00 前上线收取邮件的玩家，可检查仍有效的未领邮件。邮件有效期 30 天。",
+    "guideLinks": [],
+    "amount": {
+      "value": 300,
+      "unit": "primogems"
+    },
+    "rewards": {
+      "primogems": 300,
+      "intertwinedFates": 0,
+      "acquaintFates": 0
+    },
+    "reference": {
+      "title": "7.3 国服正式更新说明",
+      "url": "https://ys.mihoyo.com/main/news/detail/168367",
       "kind": "official"
     },
     "availability": {
@@ -491,32 +630,53 @@
     "category": "limited-time",
     "subcategory": "archon-quest",
     "amount": {
-      "value": 0,
+      "value": 620,
       "unit": "primogems"
     },
     "rewards": {
-      "primogems": 0,
+      "primogems": 620,
       "intertwinedFates": 0,
-      "acquaintFates": 0
+      "acquaintFates": 0,
+      "other": [
+        "安娜丝塔夏突破与养成材料",
+        "达妮卡突破与养成材料"
+      ]
     },
     "verification": {
-      "status": "pending",
-      "checkedAt": "2026-12-10"
+      "status": "confirmed",
+      "checkedAt": "2026-12-23",
+      "note": "总计 620 原石（500 + 60 + 60）。数额由正式服活动奖励表核验。"
     },
     "isOneTime": true,
     "estimatedMinutes": 240,
     "difficulty": "easy",
-    "description": "更新后接第七章第七、八幕，再进活动页面领取原石和两位新角色的养成素材。可先把第六幕推完。",
-    "guideLinks": [],
-    "rewardLabel": "原石与双角色养成材料",
+    "description": "完成第七章第七幕、第八幕，并在活动页面领取 500 原石主线奖励、两位角色各 60 原石见闻奖励及对应养成素材。",
+    "guideLinks": [
+      {
+        "platform": "bilibili",
+        "title": "你的影月月 · 第七幕 · 致无垢的黎明难点",
+        "creator": "你的影月月",
+        "bvid": "BV13VmmzdEqk",
+        "url": "https://www.bilibili.com/video/BV13VmmzdEqk/"
+      },
+      {
+        "platform": "bilibili",
+        "title": "莴苣某人 · 第八幕 · 她所眷爱的世界难点",
+        "creator": "莴苣某人",
+        "bvid": "BV1Zfm2zNE1V",
+        "url": "https://www.bilibili.com/video/BV1Zfm2zNE1V/?p=2"
+      }
+    ],
     "reference": {
-      "title": "7.3 前瞻特别节目回顾",
-      "url": "https://www.miyoushe.com/zzz/article/79996035",
+      "title": "主线限时奖励官方动态",
+      "url": "https://www.bilibili.com/opus/1281543167278055449",
       "kind": "official"
     },
     "availability": {
-      "startsOn": "2026-12-16"
-    }
+      "startsOn": "2026-12-16",
+      "endsAt": "2027-01-26T14:59:00+08:00"
+    },
+    "prerequisite": "冒险等阶 ≥18，完成第七章第六幕「寄自彼岸的昨日」。"
   },
   {
     "id": "trial-73",
@@ -534,26 +694,28 @@
     },
     "verification": {
       "status": "pending",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-23",
+      "note": "试用活动与截止时间已确认，具体原石奖励待核。"
     },
     "isOneTime": true,
     "estimatedMinutes": 10,
     "difficulty": "easy",
-    "description": "更新并开池后完成两位角色的试用关，核对游戏内首通奖励和角色手感。",
+    "description": "在「且试身手」中完成两位新五星的试用关卡并领取奖励。试用关的具体原石数待核对实装奖励界面。",
     "guideLinks": [],
     "reference": {
-      "title": "安娜丝塔夏官方技能展示",
-      "url": "https://genshin.hoyoverse.com/m/en/news/detail/167566",
+      "title": "7.3 上半完整角色及武器祈愿公告",
+      "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/168308",
       "kind": "official"
     },
     "availability": {
       "startsOn": "2026-12-16",
-      "endsOn": "2027-01-05"
-    }
+      "endsAt": "2027-01-05T17:59:00+08:00"
+    },
+    "rewardLabel": "原石数待确认"
   },
   {
     "id": "divergence-73",
-    "name": "7.3 小活动 · 留影玩法",
+    "name": "详寻殊异之理 · 找不同（全五关）",
     "category": "limited-time",
     "subcategory": "event",
     "amount": {
@@ -566,22 +728,81 @@
       "acquaintFates": 0
     },
     "verification": {
-      "status": "estimated",
-      "checkedAt": "2026-12-10"
+      "status": "confirmed",
+      "checkedAt": "2026-12-23",
+      "note": "420 原石为全活动总额，依据官方活动日历与正式服攻略交叉核对。"
     },
     "isOneTime": true,
-    "estimatedMinutes": 50,
+    "estimatedMinutes": 25,
     "difficulty": "easy",
-    "description": "前瞻日历列出的小游戏。12 月 18 日至 28 日，活动中文名称、开启时刻与参与条件以游戏内公告为准。",
-    "guideLinks": [],
+    "description": "用留影机旋转、缩放场景，每关找出 7 处差异。5 个关卡已经全部开放，按攻略完成并领取活动奖励。",
+    "guideLinks": [
+      {
+        "platform": "bilibili",
+        "title": "你的影月月 · 详寻殊异之理 · 全五关（已完结）",
+        "creator": "你的影月月",
+        "bvid": "BV1bjUhzkEm3",
+        "url": "https://www.bilibili.com/video/BV1bjUhzkEm3/"
+      },
+      {
+        "platform": "bilibili",
+        "title": "莴苣某人 · 详寻殊异之理 · 五关合集",
+        "creator": "莴苣某人",
+        "bvid": "BV1xKmUzJEk1",
+        "url": "https://www.bilibili.com/video/BV1xKmUzJEk1/?p=2"
+      }
+    ],
     "reference": {
-      "title": "7.3 官方活动日历",
-      "url": "https://www.hoyolab.com/article/47665080",
+      "title": "「详寻殊异之理」官方活动公告",
+      "url": "https://ys.mihoyo.com/main/news/detail/168377",
       "kind": "official"
     },
     "availability": {
-      "startsOn": "2026-12-18",
-      "endsOn": "2026-12-28"
+      "startsAt": "2026-12-18T10:00:00+08:00",
+      "endsAt": "2026-12-28T03:59:00+08:00"
+    },
+    "prerequisite": "冒险等阶 ≥20，完成序章第三幕「巨龙与自由之歌」。"
+  },
+  {
+    "id": "miliastra-73",
+    "name": "奇域秘藏·巧阵角弈 · 人气奇域",
+    "category": "limited-time",
+    "subcategory": "event",
+    "verification": {
+      "status": "confirmed",
+      "checkedAt": "2026-12-23",
+      "note": "官方说明确认 60 原石。具体奖励截止时刻仍待国服活动页面核对。"
+    },
+    "isOneTime": true,
+    "estimatedMinutes": 5,
+    "difficulty": "easy",
+    "description": "进入千星奇域，穿戴新套装或使用免费试行斗篷体验人气奇域关卡，再领取 60 原石。",
+    "guideLinks": [
+      {
+        "platform": "bilibili",
+        "title": "莴苣某人 · 奇域秘藏 60 原石速刷",
+        "creator": "莴苣某人",
+        "bvid": "BV1xKmUzJEk1",
+        "url": "https://www.bilibili.com/video/BV1xKmUzJEk1/?p=1"
+      }
+    ],
+    "amount": {
+      "value": 60,
+      "unit": "primogems"
+    },
+    "rewards": {
+      "primogems": 60,
+      "intertwinedFates": 0,
+      "acquaintFates": 0
+    },
+    "reference": {
+      "title": "「奇域秘藏·巧阵角弈」官方说明",
+      "url": "https://www.hoyolab.com/article/47800063?lang=zh-tw",
+      "kind": "official"
+    },
+    "prerequisite": "需解锁千星奇域并满足活动参与条件。",
+    "availability": {
+      "startsOn": "2026-12-16"
     }
   },
   {
@@ -604,17 +825,18 @@
     },
     "verification": {
       "status": "pending",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-23",
+      "note": "前瞻日历全活动标注 920 原石，正式奖励分档及 1 月 5 日前可领额度待核。"
     },
     "isOneTime": true,
     "estimatedMinutes": 90,
     "difficulty": "easy",
-    "description": "12 月 31 日开始，活动全程预告 920 原石，并可领取四星双手剑「炎烈狮牙」和精炼材料。主玩上半的玩家优先领取换池前已开放的关卡。",
+    "description": "活动日历预告 12 月 31 日开启，并赠送四星双手剑「炎烈狮牙」及其精炼材料。全活动原石与上半实际开放的关卡奖励额度待正式公告。",
     "guideLinks": [],
     "rewardLabel": "上半可领额度待确认",
     "reference": {
-      "title": "7.3 官方新武器说明",
-      "url": "https://www.hoyolab.com/article/47722989",
+      "title": "7.3 官方活动日历",
+      "url": "https://www.hoyolab.com/article/47665080",
       "kind": "official"
     },
     "availability": {
@@ -624,7 +846,7 @@
   },
   {
     "id": "stygian-73",
-    "name": "7.3 幽境急战",
+    "name": "7.3 幽境危战 · 紊乱地脉挑战",
     "category": "limited-time",
     "subcategory": "event",
     "amount": {
@@ -637,27 +859,29 @@
       "acquaintFates": 0
     },
     "verification": {
-      "status": "estimated",
-      "checkedAt": "2026-12-10"
+      "status": "confirmed",
+      "checkedAt": "2026-12-23",
+      "note": "活动日历列出共 450 原石，按玩家实际通关进度领取。"
     },
     "isOneTime": true,
     "estimatedMinutes": 45,
     "difficulty": "hard",
-    "description": "12 月 23 日至 1 月 26 日。450 原石为活动日历全程上限，按实战进度领取。",
+    "description": "完成普通、进阶、困难等挑战领取原石，可匹配或组队挑战前三档。紊乱爆发期于 1 月 2 日 03:59 结束，挑战本体至 1 月 26 日 03:59。",
     "guideLinks": [],
     "reference": {
-      "title": "7.3 官方活动日历",
-      "url": "https://www.hoyolab.com/article/47665080",
+      "title": "「幽境危战」官方活动公告",
+      "url": "https://www.miyoushe.com/bh3/article/80431257",
       "kind": "official"
     },
     "availability": {
-      "startsOn": "2026-12-23",
-      "endsOn": "2027-01-26"
-    }
+      "startsAt": "2026-12-23T10:00:00+08:00",
+      "endsAt": "2027-01-26T03:59:00+08:00"
+    },
+    "prerequisite": "冒险等阶 ≥20，且完成序章第三幕「巨龙与自由之歌」。"
   },
   {
     "id": "winter-web-73",
-    "name": "7.3 网页活动 · Winter Nears Its End",
+    "name": "凛冬将尽 · 网页活动",
     "category": "limited-time",
     "subcategory": "web-event",
     "amount": {
@@ -671,21 +895,23 @@
     },
     "verification": {
       "status": "pending",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-23",
+      "note": "国际服活动时间及条件已公布，待核国服活动入口及可领取资格。"
     },
     "isOneTime": true,
     "estimatedMinutes": 10,
     "difficulty": "easy",
-    "description": "前瞻日历列为 12 月 16 日至 29 日，奖励原石数量与参与入口待活动公告。",
+    "description": "国际服官方公告已确认开放窗口。新注册或回归玩家专属任务最多可获 20 原石，补给券用于抽奖。国服参与入口和奖励资格待确认。",
     "guideLinks": [],
     "reference": {
-      "title": "7.3 官方活动日历",
-      "url": "https://www.hoyolab.com/article/47665080",
+      "title": "「凛冬将尽」国际服官方活动说明",
+      "url": "https://www.hoyolab.com/article/47811352",
       "kind": "official"
     },
     "availability": {
       "startsOn": "2026-12-16",
-      "endsOn": "2026-12-29"
-    }
+      "endsAt": "2026-12-29T23:59:59+08:00"
+    },
+    "rewardLabel": "国服待确认"
   }
 ]

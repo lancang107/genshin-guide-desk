@@ -30,62 +30,52 @@
     "note": "保留完整资源池，时间充裕时主动扩大探索、任务和成就批次。"
   },
   "title": "新玩家 · 多攒原石",
-  "summary": "从短活动和已解锁内容开始，有主线前置再推至冬。有空再扩展到探索和周期挑战。",
+  "summary": "先完成五关找不同、试用和已解锁活动，再补主线及探索。继续积攒当前可获得的原石和纠缠之缘。",
   "planWindow": {
-    "calculatedAt": "2026-12-10",
-    "bannerEndsAt": "2027-01-05",
-    "remainingDays": 26,
-    "note": "1 月 5 日为预计换池日期。开池和关池时刻以正式祈愿公告为准。"
+    "calculatedAt": "2026-12-23",
+    "bannerEndsAt": "2027-01-05T17:59:00+08:00",
+    "remainingDays": 13,
+    "note": "国服正式关池时刻。12 月 23 日到 1 月 5 日含首尾共 14 个游戏日，若今日已领委托则剩 13 次。"
   },
   "resourcePool": [
     {
-      "sourceId": "long-night-web",
+      "sourceId": "divergence-73",
       "priority": "must-do",
       "status": "pending",
-      "note": "从官方公告进入活动，注意国服账号和角色绑定。"
+      "note": "五关已经全部开放，12 月 28 日凌晨截止。"
     },
     {
-      "sourceId": "myriad-melodies-72",
-      "priority": "must-do",
-      "status": "pending"
-    },
-    {
-      "sourceId": "archon-bonus-72",
+      "sourceId": "miliastra-73",
       "priority": "must-do",
       "status": "pending",
       "availabilityStatus": "conditional",
-      "note": "新玩家若离第六幕较远，先领短活动和委托。"
+      "note": "试行斗篷即可参加，符合条件就先领。"
     },
     {
-      "sourceId": "global-defense-72",
+      "sourceId": "daily-commission-73-phase1",
       "priority": "must-do",
       "status": "pending",
       "availabilityStatus": "conditional",
-      "note": "先完成主线前置，当期还有四星自选。"
+      "note": "已领的今日委托从剩余上限里减去 60 原石。"
     },
     {
-      "sourceId": "daily-commission",
-      "priority": "must-do",
-      "status": "pending",
-      "note": "每日重复，勾选表示本计划内已结算完需要补的委托。"
-    },
-    {
-      "sourceId": "stygian-72",
-      "priority": "optional",
-      "status": "pending",
-      "availabilityStatus": "conditional",
-      "note": "截止时间为 12 月 15 日凌晨，计划挑战的话在 14 日完成。"
-    },
-    {
-      "sourceId": "crystalline-forest-72",
+      "sourceId": "maintenance-73",
       "priority": "must-do",
       "status": "pending",
       "availabilityStatus": "conditional"
     },
     {
-      "sourceId": "ley-line-overflow-72",
+      "sourceId": "bugfix-compensation-73",
+      "priority": "must-do",
+      "status": "pending",
+      "availabilityStatus": "conditional",
+      "note": "如已经领完两封版本补偿邮件，可把本条一并勾选。"
+    },
+    {
+      "sourceId": "trial-73",
       "priority": "recommended",
-      "status": "pending"
+      "status": "pending",
+      "availabilityStatus": "unconfirmed"
     },
     {
       "sourceId": "stardust-dec",
@@ -94,58 +84,17 @@
       "availabilityStatus": "conditional"
     },
     {
-      "sourceId": "stardust-jan",
-      "priority": "recommended",
-      "status": "pending",
-      "availabilityStatus": "conditional"
-    },
-    {
-      "sourceId": "starglitter-exchange",
-      "priority": "optional",
-      "status": "pending",
-      "availabilityStatus": "conditional"
-    },
-    {
-      "sourceId": "spiral-abyss-72",
-      "priority": "optional",
-      "status": "pending",
-      "availabilityStatus": "conditional"
-    },
-    {
-      "sourceId": "theater-dec",
-      "priority": "optional",
-      "status": "pending",
-      "availabilityStatus": "conditional"
-    },
-    {
-      "sourceId": "preview-codes-73",
-      "priority": "optional",
-      "status": "pending"
-    },
-    {
-      "sourceId": "maintenance-73",
-      "priority": "must-do",
-      "status": "pending"
-    },
-    {
-      "sourceId": "trial-73",
-      "priority": "recommended",
-      "status": "pending"
-    },
-    {
       "sourceId": "archon-bonus-73",
       "priority": "recommended",
-      "status": "pending"
+      "status": "pending",
+      "availabilityStatus": "conditional",
+      "note": "已完成第六幕就优先推完新主线；新玩家先完成能解锁的短活动。"
     },
     {
-      "sourceId": "winter-web-73",
-      "priority": "recommended",
-      "status": "pending"
-    },
-    {
-      "sourceId": "divergence-73",
-      "priority": "recommended",
-      "status": "pending"
+      "sourceId": "crystalline-forest-72",
+      "priority": "must-do",
+      "status": "pending",
+      "availabilityStatus": "conditional"
     },
     {
       "sourceId": "stygian-73",
@@ -154,9 +103,47 @@
       "availabilityStatus": "conditional"
     },
     {
+      "sourceId": "spiral-abyss-dec",
+      "priority": "optional",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "theater-dec",
+      "priority": "optional",
+      "status": "pending",
+      "availabilityStatus": "conditional",
+      "note": "1 月 1 日 04:00 刷新前领取本期奖励。"
+    },
+    {
+      "sourceId": "starglitter-exchange",
+      "priority": "optional",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "winter-web-73",
+      "priority": "optional",
+      "status": "pending",
+      "availabilityStatus": "unconfirmed"
+    },
+    {
       "sourceId": "wind-flower-73",
       "priority": "recommended",
-      "status": "pending"
+      "status": "pending",
+      "availabilityStatus": "unconfirmed"
+    },
+    {
+      "sourceId": "stardust-jan",
+      "priority": "recommended",
+      "status": "pending",
+      "availabilityStatus": "conditional"
+    },
+    {
+      "sourceId": "theater-jan",
+      "priority": "optional",
+      "status": "pending",
+      "availabilityStatus": "conditional"
     }
   ],
   "materialPlan": {
@@ -300,36 +287,39 @@
   },
   "timeline": [
     {
-      "dayRange": "现在–12 月 15 日",
-      "focus": "领限时原石，补第六幕",
-      "taskIds": [
-        "long-night-web",
-        "myriad-melodies-72",
-        "archon-bonus-72",
-        "global-defense-72"
-      ],
-      "notes": "主线和千音雅集 12 月 15 日 14:59 截止。「长夜」到当日 23:59。地脉双倍更早，于 12 月 14 日 03:59 结束。"
-    },
-    {
-      "dayRange": "12 月 16 日更新后",
-      "focus": "试用双角色，按共享保底抽取",
-      "taskIds": [
-        "maintenance-73",
-        "trial-73",
-        "archon-bonus-73"
-      ],
-      "notes": "两位都是上半限定五星。只计划一位时进对应角色池。抽到第一位后，按剩余库存和新的保底状态重算下一位。"
-    },
-    {
-      "dayRange": "12 月 18 日起",
-      "focus": "接上版本活动和探索",
+      "dayRange": "12 月 23–27 日",
+      "focus": "先清短限时活动和更新邮件",
       "taskIds": [
         "divergence-73",
-        "crystalline-forest-72",
-        "wind-flower-73",
-        "stardust-jan"
+        "miliastra-73",
+        "maintenance-73",
+        "bugfix-compensation-73",
+        "daily-commission-73-phase1"
       ],
-      "notes": "1 月商店刷新后再核对星尘库存。12 月 31 日开始的大活动分段开放，换池前尽早领已解锁奖励。"
+      "notes": "详寻殊异之理 12 月 28 日凌晨结束。已到手的原石记入库存并勾掉对应奖励。"
+    },
+    {
+      "dayRange": "12 月 28–31 日",
+      "focus": "补限时主线和周期奖励",
+      "taskIds": [
+        "archon-bonus-73",
+        "crystalline-forest-72",
+        "theater-dec",
+        "stardust-dec",
+        "stygian-73"
+      ],
+      "notes": "剧诗及星尘商店 1 月 1 日 04:00 刷新。幽境危战爆发期到 1 月 2 日 03:59。"
+    },
+    {
+      "dayRange": "1 月 1–5 日",
+      "focus": "完成新一期奖励与祈愿",
+      "taskIds": [
+        "stardust-jan",
+        "theater-jan",
+        "wind-flower-73",
+        "trial-73"
+      ],
+      "notes": "大活动 12 月 31 日开放，按上半实际已开放的关卡领取。1 月 5 日 17:59 两位角色祈愿结束。"
     }
   ]
 }
